@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://gc23qk8mqk0"]
+
+[ext_resource type="Script" uid="uid://b88tx1q04ayv8" path="res://ui_manager.gd" id="1_1r2qi"]
+
+[node name="UIManager" type="Node"]
+script = ExtResource("1_1r2qi")
+
+[node name="Time" type="Label" parent="."]
+offset_left = 127.0
+offset_top = 40.0
+offset_right = 167.0
+offset_bottom = 63.0
