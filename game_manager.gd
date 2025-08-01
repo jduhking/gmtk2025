@@ -14,7 +14,7 @@ var game : Game
 var current_state : GameState = GameState.GAME:
 	set(value):
 		current_state = value
-		season_changed.emit(value)
+		game_state_changed.emit(value)
 
 @export_category("Time and Seasons")
  
@@ -28,7 +28,6 @@ var time_in_a_season : float
 var season_elapsed_time : float = 0
 var total_elapsed_time : float = 0:
 	set(value):
-		
 		total_elapsed_time = value
 		total_time_updated.emit(value)
 var num_of_years_passed : int = 0
@@ -59,9 +58,8 @@ func change_state(new_state : GameState):
 			pass
 			
 func change_season(new_season : SEASON):
-	season_changed.emit(new_season
-	)
 	current_season = new_season
+	season_changed.emit(new_season)
 	match new_season:
 		SEASON.RAIN:
 			pass

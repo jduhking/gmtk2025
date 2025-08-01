@@ -47,7 +47,7 @@ func plant_seed(pos : Vector2):
 			GameManager.spawn(GameManager.game_objects.push_plant_block, pos)
 		else:
 			GameManager.spawn(GameManager.game_objects.bomb_plant_block, pos)
-			
+
 	else:
 		print("cannot plant here")
 
