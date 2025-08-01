@@ -12,7 +12,7 @@ resource_local_to_scene = true
 size = Vector2(32, 32)
 
 [node name="SoilTile" instance=ExtResource("1_sg76d")]
-tile_type = 0
+tile_type = 1
 
 [node name="Sprite2D" parent="." index="0"]
 texture = SubResource("AtlasTexture_jm4qw")

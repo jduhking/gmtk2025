@@ -7,6 +7,10 @@ enum GameState { NONE, GAME, GAMEOVER, WIN }
 
 var game : Game
 
+@export var game_objects : GameObjects
+
+@export var debug_mode : bool = false
+
 var current_state : GameState = GameState.GAME:
 	set(value):
 		current_state = value
@@ -109,7 +113,7 @@ func time_increase(delta):
 	return delta * ( fast_forward_scale if is_fast_forward else 1)
 	
 func get_grid_position(pos : Vector2) -> Vector2:
-	return snapped(pos, Vector2.ONE * GameManager.TILE_SIZE)
+	return Vector2(Utils.snap_floor(pos.x, TILE_SIZE), Utils.snap_floor(pos.y, TILE_SIZE))
 
 func is_tile_occupied(tile : Vector2, collision_mask : int = 2):
 	var collision_shape = RectangleShape2D.new()
@@ -125,4 +129,26 @@ func check_tile_type(current_tile : Vector2) -> Tile.TILETYPE:
 	
 	print("no tile exists here")
 	return Tile.TILETYPE.INVALID
+	
+	
+func spawn(object : PackedScene, pos : Vector2):
+	pos = get_grid_position(pos)
+	print("spawn pos: ", pos)
+	var obj = object.instantiate()
+	game.add_child(obj)
+	obj.global_position = pos
+	
+func is_grow() -> bool:
+	return current_season == SEASON.GROW
+	
+func is_hot() -> bool:
+	return current_season == SEASON.HOT
+
+func is_freeze() -> bool:
+	return current_season == SEASON.FREEZE
+	
+func is_rain() -> bool:
+	return current_season == SEASON.RAIN
+	
+	
 	

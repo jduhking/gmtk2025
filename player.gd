@@ -32,5 +32,16 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("debug"):
 		block.move(GameManager.DIRECTION.RIGHT)
 	elif event.is_action_pressed("plant"):
-		print("current tile: ", Tile.TILETYPE.keys()[GameManager.check_tile_type(GameManager.get_grid_position(global_position))])
+		plant_seed(global_position)
 		
+		
+func plant_seed(pos : Vector2):
+	pos = GameManager.get_grid_position(pos)
+	print("planting at pos: ", pos)
+	if (is_standing_on_soil(pos) and GameManager.is_grow()) or GameManager.debug_mode:
+		GameManager.spawn(GameManager.game_objects.push_plant_block, pos)
+	else:
+		print("cannot plant here")
+
+func is_standing_on_soil(pos : Vector2):
+	return GameManager.check_tile_type(pos) == Tile.TILETYPE.SOIL

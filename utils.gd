@@ -10,7 +10,7 @@ static func intersect_shape(actor : Node2D, position : Vector2, shape : Shape2D,
 	query.exclude = exclusions
 	var state_space := actor.get_world_2d().direct_space_state
 	var result  = state_space.intersect_shape(query)
-	print("result: ", result, " at position: ", position)
+	#print("result: ", result, " at position: ", position)
 	return result
 
 
@@ -24,4 +24,8 @@ static func property_tween(calling_object : Node2D, tween : Tween, object : Node
 	tween.tween_property(object, property, final_value, duration)
 	tween.tween_callback(callback)
 	return tween
+	
+	
+static func snap_floor(value : float, step : float) -> float:
+	return floor(value / step) * step
 	
