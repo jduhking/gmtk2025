@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bwbiwdmoex2vx" path="res://game.gd" id="1_7jktm"]
 [ext_resource type="PackedScene" uid="uid://cd7qumuu6sg52" path="res://Player/player.tscn" id="2_7jktm"]
-[ext_resource type="Texture2D" uid="uid://dkqurdmgq63cc" path="res://Jam-tilemap.png" id="2_e2o6t"]
+[ext_resource type="Texture2D" uid="uid://dpjgrxj67ydr1" path="res://Jam-tilemap.png" id="2_e2o6t"]
 [ext_resource type="PackedScene" uid="uid://cjlspqxbrhquq" path="res://Tiles/Grass/grass_tile.tscn" id="3_feb5d"]
 [ext_resource type="PackedScene" uid="uid://dsvld6fry4b0x" path="res://Blocks/Rock/rock.tscn" id="4_fc0e3"]
 [ext_resource type="PackedScene" uid="uid://bham3scpxr35t" path="res://Tiles/Soil/soil_tile.tscn" id="5_ryrav"]
@@ -231,4 +231,4 @@ tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAQABAAAAAQAAAAAAAQAAAAEAAQAAAAA
 tile_set = SubResource("TileSet_80nbo")
 
 [node name="Rock" parent="Tiles" instance=ExtResource("4_fc0e3")]
-position = Vector2(160, 64)
+position = Vector2(160, 96)

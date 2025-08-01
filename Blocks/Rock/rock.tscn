@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://dsvld6fry4b0x"]
+[gd_scene load_steps=6 format=3 uid="uid://dsvld6fry4b0x"]
 
 [ext_resource type="Script" uid="uid://bbx85rkd5fwxp" path="res://Blocks/block.gd" id="1_3nbcn"]
-[ext_resource type="Texture2D" uid="uid://dkqurdmgq63cc" path="res://Jam-tilemap.png" id="2_dd376"]
+[ext_resource type="Texture2D" uid="uid://dpjgrxj67ydr1" path="res://Jam-tilemap.png" id="2_dd376"]
+[ext_resource type="Script" uid="uid://b5fbtnpkv0l7j" path="res://Blocks/Rock/explodable_component.gd" id="3_tgcej"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tgcej"]
 atlas = ExtResource("2_dd376")
@@ -24,3 +25,6 @@ collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 shape = SubResource("RectangleShape2D_dd376")
+
+[node name="ExplodableComponent" type="Node" parent="."]
+script = ExtResource("3_tgcej")

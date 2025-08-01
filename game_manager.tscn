@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://rccof0oov4le"]
+[gd_scene load_steps=6 format=3 uid="uid://rccof0oov4le"]
 
 [ext_resource type="Script" uid="uid://blh2b6r4w0pu6" path="res://game_manager.gd" id="1_70yv6"]
+[ext_resource type="PackedScene" uid="uid://cisopm06a0eu0" path="res://Blocks/Bomb Plant/bomb_plant.tscn" id="2_d5upp"]
 [ext_resource type="PackedScene" uid="uid://ba68e5done27t" path="res://Blocks/Push Plant/push_plant.tscn" id="2_o2178"]
 [ext_resource type="Script" uid="uid://don85efduaov1" path="res://game_objects.gd" id="2_smx3j"]
 
@@ -8,6 +9,7 @@
 resource_local_to_scene = true
 script = ExtResource("2_smx3j")
 push_plant_block = ExtResource("2_o2178")
+bomb_plant_block = ExtResource("2_d5upp")
 metadata/_custom_type_script = "uid://don85efduaov1"
 
 [node name="GameManager" type="Node"]

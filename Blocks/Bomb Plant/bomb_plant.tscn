@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://cisopm06a0eu0"]
+
+[ext_resource type="Script" uid="uid://b0tv60omorpmh" path="res://Blocks/Bomb Plant/bomb_plant.gd" id="1_8w1qs"]
+[ext_resource type="Texture2D" uid="uid://dpjgrxj67ydr1" path="res://Jam-tilemap.png" id="1_ba2w5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8w1qs"]
+resource_local_to_scene = true
+atlas = ExtResource("1_ba2w5")
+region = Rect2(320, 192, 32, 32)
+
+[node name="BombPlant" type="Node2D"]
+script = ExtResource("1_8w1qs")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("AtlasTexture_8w1qs")
+centered = false

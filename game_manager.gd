@@ -37,7 +37,7 @@ var num_of_years_passed : int = 0
 
 
 const TILE_SIZE : int = 32
-const DIRECTION = { UP = Vector2(0,-1), DOWN = Vector2(0, 1), LEFT = Vector2(-1, 0), RIGHT = Vector2(1, 0) }
+const DIRECTION = { UP = Vector2(0,-1), DOWN = Vector2(0, 1), LEFT = Vector2(-1, 0), RIGHT = Vector2(1, 0), UPRIGHT = Vector2(1,-1), UPLEFT = Vector2(-1,-1), BOTTOMRIGHT = Vector2(1, 1), BOTTOMLEFT = Vector2(-1,1) }
 
 signal season_changed(new_season : SEASON)
 signal season_updated(elapsed_time : float)

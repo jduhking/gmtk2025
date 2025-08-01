@@ -1,7 +1,9 @@
-[gd_scene load_steps=11 format=3 uid="uid://cjlspqxbrhquq"]
+[gd_scene load_steps=13 format=3 uid="uid://cjlspqxbrhquq"]
 
 [ext_resource type="PackedScene" uid="uid://ceua4pkb6whey" path="res://Tiles/tile.tscn" id="1_nhika"]
-[ext_resource type="Texture2D" uid="uid://dkqurdmgq63cc" path="res://Jam-tilemap.png" id="2_bfmft"]
+[ext_resource type="Texture2D" uid="uid://dpjgrxj67ydr1" path="res://Jam-tilemap.png" id="2_bfmft"]
+[ext_resource type="Script" uid="uid://b5fbtnpkv0l7j" path="res://Blocks/Rock/explodable_component.gd" id="3_1nb5s"]
+[ext_resource type="PackedScene" uid="uid://bham3scpxr35t" path="res://Tiles/Soil/soil_tile.tscn" id="4_i1w6c"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1nb5s"]
 resource_local_to_scene = true
@@ -106,8 +108,11 @@ libraries = {
 &"": SubResource("AnimationLibrary_nbiwe")
 }
 
-[node name="Area2D" parent="." index="2"]
-collision_layer = 1
-
 [node name="CollisionShape2D" parent="Area2D" index="0"]
 shape = SubResource("RectangleShape2D_bfmft")
+
+[node name="ExplodableComponent" type="Node" parent="." index="3"]
+script = ExtResource("3_1nb5s")
+after_explosion_tile = ExtResource("4_i1w6c")
+spawn_new_block = true
+metadata/_custom_type_script = "uid://b5fbtnpkv0l7j"
