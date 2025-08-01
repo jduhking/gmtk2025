@@ -24,9 +24,9 @@ func spawn_flow_tile():
 		var target_location : Vector2 = GameManager.get_grid_position(global_position) + dir * count * GameManager.TILE_SIZE
 		var result = GameManager.is_tile_occupied(target_location)
 		if result:
-			var tile = result[0].collider.owner as Block
-			if tile:
-				tile.move(dir, 1)
+			var block = result[0].collider.owner as Block
+			if block and block.block_type == BlockType.ROCK:
+				block.move(dir, 1)
 		flow_tiles.append(GameManager.spawn(GameManager.game_objects.flow_block, target_location))
 		
 func _on_season_changed(new_season : GameManager.SEASON):

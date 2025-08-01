@@ -3,6 +3,9 @@ extends Node2D
 
 @onready var current_tile : Vector2 = GameManager.get_grid_position(global_position)
 
+enum BlockType { ROCK }
+var block_type : BlockType = BlockType.ROCK
+
 func _ready() -> void:
 	global_position = current_tile
 	
