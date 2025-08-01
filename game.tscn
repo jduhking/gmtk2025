@@ -1,8 +1,10 @@
-[gd_scene load_steps=9 format=4 uid="uid://b4knxaxcrnk1a"]
+[gd_scene load_steps=11 format=4 uid="uid://b4knxaxcrnk1a"]
 
+[ext_resource type="Script" uid="uid://bwbiwdmoex2vx" path="res://game.gd" id="1_7jktm"]
 [ext_resource type="Script" uid="uid://c7ryqercdt2od" path="res://player.gd" id="1_80nbo"]
 [ext_resource type="Texture2D" uid="uid://dkqurdmgq63cc" path="res://Jam-tilemap.png" id="2_e2o6t"]
 [ext_resource type="PackedScene" uid="uid://cjlspqxbrhquq" path="res://Tiles/Grass/grass_tile.tscn" id="3_feb5d"]
+[ext_resource type="PackedScene" uid="uid://dsvld6fry4b0x" path="res://Blocks/Rock/rock.tscn" id="4_fc0e3"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_mwb40"]
 size = Vector2(24, 24)
@@ -219,9 +221,14 @@ sources/0 = SubResource("TileSetAtlasSource_feb5d")
 sources/1 = SubResource("TileSetScenesCollectionSource_feb5d")
 
 [node name="Game" type="Node2D"]
+script = ExtResource("1_7jktm")
 
-[node name="Player" type="CharacterBody2D" parent="."]
+[node name="Player" type="CharacterBody2D" parent="." node_paths=PackedStringArray("block")]
+position = Vector2(118, 123)
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("1_80nbo")
+block = NodePath("../Tiles/Rock")
 
 [node name="Sprite2D" type="Sprite2D" parent="Player"]
 texture = SubResource("PlaceholderTexture2D_mwb40")
@@ -235,3 +242,6 @@ shape = SubResource("RectangleShape2D_mwb40")
 z_index = -1
 tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAQABAAAAAQAAAAAAAQAAAAEAAQAAAAAAAQAAAAIAAQAAAAAAAQAAAAMAAQAAAAAAAQABAAEAAQAAAAAAAQABAAIAAQAAAAAAAQABAAMAAQAAAAAAAQACAAAAAQAAAAAAAQACAAEAAQAAAAAAAQACAAIAAQAAAAAAAQACAAMAAQAAAAAAAQADAAAAAQAAAAAAAQADAAEAAQAAAAAAAQADAAIAAQAAAAAAAQADAAMAAQAAAAAAAQAEAAAAAQAAAAAAAQAEAAEAAQAAAAAAAQAEAAIAAQAAAAAAAQAEAAMAAQAAAAAAAQAFAAAAAQAAAAAAAQAFAAEAAQAAAAAAAQAFAAIAAQAAAAAAAQAFAAMAAQAAAAAAAQAAAAQAAQAAAAAAAQAAAAUAAQAAAAAAAQABAAQAAQAAAAAAAQABAAUAAQAAAAAAAQACAAQAAQAAAAAAAQACAAUAAQAAAAAAAQADAAQAAQAAAAAAAQADAAUAAQAAAAAAAQAEAAQAAQAAAAAAAQAEAAUAAQAAAAAAAQAFAAQAAQAAAAAAAQAFAAUAAQAAAAAAAQAGAAAAAQAAAAAAAQAGAAEAAQAAAAAAAQAGAAIAAQAAAAAAAQAGAAMAAQAAAAAAAQAGAAQAAQAAAAAAAQAGAAUAAQAAAAAAAQAHAAAAAQAAAAAAAQAHAAEAAQAAAAAAAQAHAAIAAQAAAAAAAQAHAAMAAQAAAAAAAQAHAAQAAQAAAAAAAQAHAAUAAQAAAAAAAQAIAAAAAQAAAAAAAQAIAAEAAQAAAAAAAQAIAAIAAQAAAAAAAQAIAAMAAQAAAAAAAQAIAAQAAQAAAAAAAQAIAAUAAQAAAAAAAQAJAAAAAQAAAAAAAQAJAAEAAQAAAAAAAQAJAAIAAQAAAAAAAQAJAAMAAQAAAAAAAQAJAAQAAQAAAAAAAQAJAAUAAQAAAAAAAQA=")
 tile_set = SubResource("TileSet_80nbo")
+
+[node name="Rock" parent="Tiles" instance=ExtResource("4_fc0e3")]
+position = Vector2(160, 64)

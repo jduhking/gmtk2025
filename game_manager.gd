@@ -5,6 +5,8 @@ const NUM_SEASONS : int = 4
 enum SEASON { GROW, HOT, FREEZE, RAIN }
 enum GameState { NONE, GAME, GAMEOVER, WIN }
 
+var game : Game
+
 var current_state : GameState = GameState.GAME:
 	set(value):
 		current_state = value
@@ -28,6 +30,10 @@ var total_elapsed_time : float = 0:
 var num_of_years_passed : int = 0
 
 @export_category("")
+
+
+const TILE_SIZE : int = 32
+const DIRECTION = { UP = Vector2(0,-1), DOWN = Vector2(0, 1), LEFT = Vector2(-1, 0), RIGHT = Vector2(1, 0) }
 
 signal season_changed(new_season : SEASON)
 signal season_updated(elapsed_time : float)
@@ -89,8 +95,9 @@ func pass_time(delta : float):
 		change_state(GameState.GAMEOVER)
 		
 func _on_season_update(elapsed_time : float):
-	print("time elapsed since season started: ", elapsed_time, " total amount of time passed ", total_elapsed_time," number of years passed: ", num_of_years_passed)
-	print("current season: ", current_season)
+	pass
+#	print("time elapsed since season started: ", elapsed_time, " total amount of time passed ", total_elapsed_time," number of years passed: ", num_of_years_passed)
+#	print("current season: ", current_season)
 
 func speed_up():
 	is_fast_forward = true
@@ -100,3 +107,22 @@ func reset_time_speed():
 	
 func time_increase(delta):
 	return delta * ( fast_forward_scale if is_fast_forward else 1)
+	
+func get_grid_position(pos : Vector2) -> Vector2:
+	return snapped(pos, Vector2.ONE * GameManager.TILE_SIZE)
+
+func is_tile_occupied(tile : Vector2, collision_mask : int = 2):
+	var collision_shape = RectangleShape2D.new()
+	collision_shape.size = Vector2.ONE * GameManager.TILE_SIZE
+	return Utils.intersect_shape(game, tile + Vector2.ONE * GameManager.TILE_SIZE * 0.5, collision_shape, true, true, collision_mask)
+
+func check_tile_type(current_tile : Vector2) -> Tile.TILETYPE:
+	var result = is_tile_occupied(current_tile, 1)
+	if result:
+		var tile = result[0].collider.owner as Tile
+		if tile:
+			return tile.tile_type
+	
+	print("no tile exists here")
+	return Tile.TILETYPE.INVALID
+	

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://cjlspqxbrhquq"]
+[gd_scene load_steps=11 format=3 uid="uid://cjlspqxbrhquq"]
 
 [ext_resource type="PackedScene" uid="uid://ceua4pkb6whey" path="res://Tiles/tile.tscn" id="1_nhika"]
 [ext_resource type="Texture2D" uid="uid://dkqurdmgq63cc" path="res://Jam-tilemap.png" id="2_bfmft"]
@@ -92,6 +92,10 @@ _data = {
 &"rain": SubResource("Animation_bfmft")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bfmft"]
+resource_local_to_scene = true
+size = Vector2(31, 31)
+
 [node name="Grass" instance=ExtResource("1_nhika")]
 
 [node name="Sprite2D" parent="." index="0"]
@@ -101,3 +105,9 @@ texture = SubResource("AtlasTexture_1nb5s")
 libraries = {
 &"": SubResource("AnimationLibrary_nbiwe")
 }
+
+[node name="Area2D" parent="." index="2"]
+collision_layer = 1
+
+[node name="CollisionShape2D" parent="Area2D" index="0"]
+shape = SubResource("RectangleShape2D_bfmft")

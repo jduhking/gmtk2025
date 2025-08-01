@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://bham3scpxr35t"]
+
+[ext_resource type="PackedScene" uid="uid://ceua4pkb6whey" path="res://Tiles/tile.tscn" id="1_sg76d"]
+[ext_resource type="Texture2D" uid="uid://dkqurdmgq63cc" path="res://Jam-tilemap.png" id="2_8c8rj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jm4qw"]
+atlas = ExtResource("2_8c8rj")
+region = Rect2(224, 192, 32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3oueu"]
+resource_local_to_scene = true
+size = Vector2(32, 32)
+
+[node name="SoilTile" instance=ExtResource("1_sg76d")]
+tile_type = 0
+
+[node name="Sprite2D" parent="." index="0"]
+texture = SubResource("AtlasTexture_jm4qw")
+
+[node name="CollisionShape2D" parent="Area2D" index="0"]
+shape = SubResource("RectangleShape2D_3oueu")

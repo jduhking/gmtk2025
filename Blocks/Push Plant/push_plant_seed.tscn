@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://ba68e5done27t"]
+
+[ext_resource type="Script" uid="uid://8dtl47mpeink" path="res://Blocks/Push Plant/push_plant.gd" id="1_o8hns"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_jd7ha"]
+size = Vector2(32, 32)
+
+[node name="PushPlantSeed" type="Node2D"]
+script = ExtResource("1_o8hns")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("PlaceholderTexture2D_jd7ha")
+offset = Vector2(16, 16)
