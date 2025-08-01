@@ -30,7 +30,7 @@ func _physics_process(delta: float) -> void:
 	
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("debug"):
-		block.move(GameManager.DIRECTION.RIGHT)
+		block.move(GameManager.DIRECTION.UP)
 	elif event.is_action_pressed("plant"):
 		plant_seed(global_position)
 		

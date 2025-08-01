@@ -1,6 +1,60 @@
+class_name PushPlant
 extends Block
 
 enum PlantPart { SEED, TOP, STEM }
 
 @export var current_part : PlantPart = PlantPart.SEED
 @export var direction : Vector2 = GameManager.DIRECTION.UP
+
+
+var seasons_passed : int = 1
+const MAX_SEASONS : int = 3
+
+var segments : Array = []
+
+func _ready() -> void:
+	GameManager.season_changed.connect(_on_season_changed)
+	
+func _on_season_changed(new_season : GameManager.SEASON):
+	if current_part == PlantPart.SEED:
+		if seasons_passed >= MAX_SEASONS:
+			clear_segments()
+			queue_free()
+		else:
+			sprout()
+			seasons_passed += 1
+
+func sprout():
+	var current_position = GameManager.get_grid_position(global_position)
+	clear_segments()
+	match seasons_passed:
+		1:
+			var top_point : Vector2 = current_position + direction * GameManager.TILE_SIZE
+			var spawn : PushPlant = GameManager.spawn(GameManager.game_objects.push_plant_block, top_point) 
+			spawn.current_part = PlantPart.TOP
+			segments.append(spawn)
+			move_obstacles(top_point)
+				
+		2:
+			var top_point : Vector2 = current_position + direction * GameManager.TILE_SIZE * 2
+			var spawn_1 : PushPlant = GameManager.spawn(GameManager.game_objects.push_plant_block, current_position + direction * GameManager.TILE_SIZE) 
+			spawn_1.current_part = PlantPart.STEM
+			var spawn_2 : PushPlant = GameManager.spawn(GameManager.game_objects.push_plant_block, top_point) 
+			spawn_2.current_part = PlantPart.TOP
+			segments.append(spawn_1)
+			segments.append(spawn_2)
+			move_obstacles(top_point)
+			
+
+func clear_segments():
+	if segments.size() > 0:
+		for segment in segments:
+			segment.queue_free()
+		segments.clear()
+		
+func move_obstacles(point : Vector2):
+	var obstacle = GameManager.is_tile_occupied(point)
+	if obstacle:
+		var block = (obstacle[0].collider.owner as Block)
+		if block:
+			block.move(direction, 1)

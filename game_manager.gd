@@ -2,7 +2,7 @@ extends Node
 
 const MAX_YEARS : int = 10
 const NUM_SEASONS : int = 4
-enum SEASON { GROW, HOT, FREEZE, RAIN }
+enum SEASON { GROW, HOT, RAIN, FREEZE }
 enum GameState { NONE, GAME, GAMEOVER, WIN }
 
 var game : Game
@@ -133,10 +133,11 @@ func check_tile_type(current_tile : Vector2) -> Tile.TILETYPE:
 	
 func spawn(object : PackedScene, pos : Vector2):
 	pos = get_grid_position(pos)
-	print("spawn pos: ", pos)
+	#print("spawn pos: ", pos)
 	var obj = object.instantiate()
 	game.add_child(obj)
 	obj.global_position = pos
+	return obj
 	
 func is_grow() -> bool:
 	return current_season == SEASON.GROW
