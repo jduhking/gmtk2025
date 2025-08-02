@@ -1,5 +1,5 @@
 class_name Block
-extends Node2D
+extends CharacterBody2D
 
 @onready var current_tile : Vector2 = GameManager.get_grid_position(global_position)
 

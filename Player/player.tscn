@@ -1,9 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://cd7qumuu6sg52"]
 
 [ext_resource type="Script" uid="uid://c7ryqercdt2od" path="res://player.gd" id="1_l8h54"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_mwb40"]
-size = Vector2(24, 24)
+[ext_resource type="Texture2D" uid="uid://c54am2xm0ypmc" path="res://Player/chronodruid.png" id="2_4ntmi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mwb40"]
 size = Vector2(24, 24)
@@ -15,7 +13,7 @@ script = ExtResource("1_l8h54")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 z_index = 4
-texture = SubResource("PlaceholderTexture2D_mwb40")
+texture = ExtResource("2_4ntmi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_mwb40")

@@ -21,7 +21,7 @@ func destroy(tile : Vector2):
 	var result = GameManager.is_tile_occupied(tile)
 	if result:
 		var obj : Node2D = result[0].collider.owner 
-		print("obj: ", obj)
+		#print("obj: ", obj)
 		if obj.has_meta("ExplodableComponent"):
 			var component = obj.get_node("ExplodableComponent") as ExplodableComponent
 			component.explode()
@@ -29,7 +29,7 @@ func destroy(tile : Vector2):
 	result = GameManager.is_tile_occupied(tile,1)
 	if result:
 		var obj : Node2D = result[0].collider.owner 
-		print("obj: ", obj)
+		#print("obj: ", obj)
 		if obj.has_meta("ExplodableComponent"):
 			var component = obj.get_node("ExplodableComponent") as ExplodableComponent
 			component.explode()	

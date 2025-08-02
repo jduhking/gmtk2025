@@ -56,8 +56,8 @@ func spawn_flow_tile():
 			continue
 		var result = GameManager.is_tile_occupied(target_location)
 		if result:
-			var block = result[0].collider.owner as Block
-			if block and block.block_type == BlockType.ROCK:
+			var block = result[0].collider as Rock
+			if block:
 				if !block.move(dir, 1):
 					dirs_to_remove.append(dir)
 					continue

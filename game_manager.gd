@@ -29,6 +29,7 @@ var current_state : GameState = GameState.GAME:
 @export var total_time_in_year : float = 30
 
 @export var fast_forward_scale : float = 6
+@export var time_scale : float = 1
 var is_fast_forward : bool = false
 
 @export var current_season : SEASON = SEASON.GROW
@@ -116,15 +117,15 @@ func reset_time_speed():
 	is_fast_forward = false
 	
 func time_increase(delta):
-	return delta * ( fast_forward_scale if is_fast_forward else 1)
+	return delta * ( fast_forward_scale if is_fast_forward else 1) * time_scale
 	
 func get_grid_position(pos : Vector2) -> Vector2:
 	return Vector2(Utils.snap_floor(pos.x, TILE_SIZE), Utils.snap_floor(pos.y, TILE_SIZE))
 
-func is_tile_occupied(tile : Vector2, collision_mask : int = 2):
+func is_tile_occupied(tile : Vector2, collision_mask : int = 2, exclusions : Array = []):
 	var collision_shape = RectangleShape2D.new()
 	collision_shape.size = Vector2.ONE * GameManager.TILE_SIZE
-	return Utils.intersect_shape(game, tile + Vector2.ONE * GameManager.TILE_SIZE * 0.5, collision_shape, true, true, collision_mask)
+	return Utils.intersect_shape(game, tile + Vector2.ONE * GameManager.TILE_SIZE * 0.5, collision_shape, true, true, collision_mask, exclusions)
 
 func check_tile_type(current_tile : Vector2) -> Tile.TILETYPE:
 	var result = is_tile_occupied(current_tile, 1)

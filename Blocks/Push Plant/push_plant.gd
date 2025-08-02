@@ -55,6 +55,6 @@ func clear_segments():
 func move_obstacles(point : Vector2):
 	var obstacle = GameManager.is_tile_occupied(point)
 	if obstacle:
-		var block = (obstacle[0].collider.owner as Block)
+		var block = (obstacle[0].collider as Block)
 		if block:
 			block.move(direction, 1)

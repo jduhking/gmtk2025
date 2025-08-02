@@ -3,6 +3,7 @@ class_name Utils
 static func intersect_shape(actor : Node2D, position : Vector2, shape : Shape2D, collide_with_areas : bool, collide_with_bodies : bool, collision_mask : int, exclusions : Array = []):
 	var query := PhysicsShapeQueryParameters2D.new()
 	query.transform.origin = position
+	#print("position: ", position)
 	query.shape = shape
 	query.collide_with_areas = collide_with_areas
 	query.collide_with_bodies = collide_with_bodies
@@ -11,6 +12,21 @@ static func intersect_shape(actor : Node2D, position : Vector2, shape : Shape2D,
 	var state_space := actor.get_world_2d().direct_space_state
 	var result  = state_space.intersect_shape(query)
 	#print("result: ", result, " at position: ", position)
+	# -- DEBUG AREA VISUALIZATION --
+	#var debug_area := Area2D.new()
+	#
+	#var debug_collision := CollisionShape2D.new()
+	#var copy := RectangleShape2D.new()
+	#copy.size = shape.size
+	#debug_collision.shape = copy
+#
+	#debug_area.add_child(debug_collision)
+	#debug_area.monitoring = true
+	#debug_area.collision_layer = 0
+	#debug_area.collision_mask = 0
+#
+	#GameManager.game.add_child(debug_area)
+	#debug_area.global_position = position
 	return result
 
 

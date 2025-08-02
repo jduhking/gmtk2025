@@ -9,6 +9,9 @@ extends CharacterBody2D
 enum SEED { PUSH, BOMB }
 var current_seed : SEED = SEED.PUSH
 
+var push_time : float = 0.2
+var push_elapsed_time : float = 0
+
 func _ready() -> void:
 	GameManager.player = self
 	#print("current tile: ", snapped(global_position, GameManager.TILE_SIZE * Vector2.ONE))
@@ -26,9 +29,10 @@ func _physics_process(delta: float) -> void:
 		velocity = direction.normalized() * move_speed
 	else:
 		velocity = Vector2.ZERO
-
-
+			
 	move_and_slide()
+	
+	push_rock(delta)
 	
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("debug"):
@@ -38,7 +42,21 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("toggle-seed"):
 		toggle_seed()
 		
-		
+func push_rock(delta : float):
+	var last_slide_collision = get_last_slide_collision()
+	if last_slide_collision:
+		var slide_normal = -last_slide_collision.get_normal()
+		var push_dir = Vector2(
+			clamp(round(slide_normal.x), -1, 1),
+			clamp(round(slide_normal.y), -1, 1)
+		)
+		if abs(push_dir.x) + abs(push_dir.y) == 1:
+			var result = GameManager.is_tile_occupied(GameManager.get_grid_position(global_position) + push_dir, 2, [get_rid()])
+			if result:
+				var rock = result[0].collider as Rock
+				if rock and rock.current_tile_is_ice(rock.current_tile) and rock.current_state == Rock.RockState.STILL:
+						rock.push(push_dir)
+				
 func plant_seed(pos : Vector2):
 	pos = GameManager.get_grid_position(pos)
 	#print("planting at pos: ", pos)

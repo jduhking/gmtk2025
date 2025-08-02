@@ -7,10 +7,6 @@
 atlas = ExtResource("1_dbmt1")
 region = Rect2(0, 256, 32, 32)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5mbe6"]
-resource_local_to_scene = true
-size = Vector2(31, 31)
-
 [sub_resource type="Animation" id="Animation_5ih8i"]
 resource_name = "water"
 tracks/0/type = "value"
@@ -63,20 +59,23 @@ _data = {
 &"water": SubResource("Animation_5ih8i")
 }
 
-[node name="FlowBlock" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ih8i"]
+size = Vector2(31, 31)
+
+[node name="FlowBlock" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 0
 script = ExtResource("1_5ih8i")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = SubResource("AtlasTexture_5ih8i")
 offset = Vector2(16, 16)
 
-[node name="Area2D" type="Area2D" parent="."]
-position = Vector2(16, 16)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-shape = SubResource("RectangleShape2D_5mbe6")
-
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
 &"": SubResource("AnimationLibrary_aadwc")
 }
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(16, 16)
+shape = SubResource("RectangleShape2D_5ih8i")

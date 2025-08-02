@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://dsvld6fry4b0x"]
 
-[ext_resource type="Script" uid="uid://bbx85rkd5fwxp" path="res://Blocks/block.gd" id="1_3nbcn"]
+[ext_resource type="Script" uid="uid://qvh1mamdy3ft" path="res://Blocks/Rock/rock.gd" id="1_dd376"]
 [ext_resource type="Texture2D" uid="uid://dpjgrxj67ydr1" path="res://Jam-tilemap.png" id="2_dd376"]
 [ext_resource type="Script" uid="uid://b5fbtnpkv0l7j" path="res://Blocks/Rock/explodable_component.gd" id="3_tgcej"]
 
@@ -8,23 +8,24 @@
 atlas = ExtResource("2_dd376")
 region = Rect2(384, 128, 32, 32)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dd376"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tgcej"]
 resource_local_to_scene = true
 size = Vector2(31, 31)
 
-[node name="Rock" type="Node2D"]
-script = ExtResource("1_3nbcn")
+[node name="Rock" type="CharacterBody2D"]
+z_index = 4
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_dd376")
+detection_mask = 4
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = SubResource("AtlasTexture_tgcej")
 centered = false
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
-position = Vector2(16, 16)
-collision_layer = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-shape = SubResource("RectangleShape2D_dd376")
-
 [node name="ExplodableComponent" type="Node" parent="."]
 script = ExtResource("3_tgcej")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(16, 16)
+shape = SubResource("RectangleShape2D_tgcej")
