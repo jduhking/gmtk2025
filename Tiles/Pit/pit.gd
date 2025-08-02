@@ -11,11 +11,11 @@ func _ready() -> void:
 	set_collider_active(true)
 
 func _on_season_changed(new_season : GameManager.SEASON):
-	if GameManager.is_rain():
+	if GameManager.is_rain() or (current_state == PitState.FREEZE and !GameManager.is_freeze() and !GameManager.is_hot()):
 		change_state(PitState.WATER)
 	elif GameManager.is_hot():
 		change_state(PitState.EMPTY)
-	elif GameManager.is_freeze():
+	elif GameManager.is_freeze() and current_state == PitState.WATER:
 		set_collider_active(false)
 		change_state(PitState.FREEZE)
 		
