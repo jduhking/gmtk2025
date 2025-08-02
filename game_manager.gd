@@ -131,13 +131,16 @@ func is_tile_occupied(tile : Vector2, collision_mask : int = 2, exclusions : Arr
 func check_tile_type(current_tile : Vector2) -> Tile.TILETYPE:
 	var result = is_tile_occupied(current_tile, 1)
 	if result:
+		result.sort_custom(func (a, b) -> bool:
+			return a.collider.owner.z_index >= b.collider.owner.z_index)
+		
 		var tile = result[0].collider.owner as Tile
 		if tile:
 			return tile.tile_type
 	
 	print("no tile exists here")
 	return Tile.TILETYPE.INVALID
-	
+
 	
 func spawn(object : PackedScene, pos : Vector2):
 	pos = get_grid_position(pos)

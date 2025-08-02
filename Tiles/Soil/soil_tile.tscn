@@ -12,6 +12,7 @@ resource_local_to_scene = true
 size = Vector2(31, 31)
 
 [node name="SoilTile" instance=ExtResource("1_sg76d")]
+z_index = 1
 tile_type = 1
 
 [node name="Sprite2D" parent="." index="0"]
