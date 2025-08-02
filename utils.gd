@@ -45,3 +45,6 @@ static func property_tween(calling_object : Node2D, tween : Tween, object : Node
 static func snap_floor(value : float, step : float) -> float:
 	return floor(value / step) * step
 	
+static func sort_by_z_index(a, b) -> bool:
+	return a.collider.owner.z_index >= b.collider.owner.z_index
+	

@@ -24,5 +24,10 @@ metadata/_custom_type_script = "uid://don85efduaov1"
 
 [node name="GameManager" type="Node"]
 script = ExtResource("1_70yv6")
-current_level = 3
+current_level = 4
 game_objects = SubResource("Resource_o2178")
+debug_mode = null
+total_time_in_year = null
+fast_forward_scale = null
+time_scale = null
+current_season = null

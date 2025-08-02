@@ -65,11 +65,20 @@ func _physics_process(delta: float) -> void:
 func current_tile_is_ice(current_tile : Vector2) -> bool:
 	var result = GameManager.is_tile_occupied(current_tile, detection_mask)
 	if result:
+		result.sort_custom(Utils.sort_by_z_index)
 		var tile = result[0].collider as WaterBlock
 		#print("tile: ", tile, " at current tile: ", current_tile)
 		if tile:
 			if tile.current_state == WaterBlock.WaterState.FREEZE:
 				return true
+	
+	result = GameManager.is_tile_occupied(current_tile, 1)
+	if result:
+		result.sort_custom(Utils.sort_by_z_index)
+		var tile = result[0].collider.owner as Pit
+		if tile and tile.current_state == Pit.PitState.FREEZE:
+			return true
+		
 	return false
 	
 	

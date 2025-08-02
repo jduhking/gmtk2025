@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://c8la46hmov6mr"]
+[gd_scene load_steps=11 format=3 uid="uid://c8la46hmov6mr"]
 
 [ext_resource type="PackedScene" uid="uid://ceua4pkb6whey" path="res://Tiles/tile.tscn" id="1_aecy5"]
 [ext_resource type="Script" uid="uid://cd7uvksn6g3ds" path="res://Tiles/Pit/pit.gd" id="2_n0xki"]
@@ -80,11 +80,8 @@ _data = {
 resource_local_to_scene = true
 size = Vector2(31, 31)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_i4o5t"]
-resource_local_to_scene = true
-size = Vector2(31, 31)
-
 [node name="Pit" instance=ExtResource("1_aecy5")]
+z_index = 1
 script = ExtResource("2_n0xki")
 tile_type = 3
 
@@ -98,10 +95,3 @@ libraries = {
 
 [node name="CollisionShape2D" parent="Area2D" index="0"]
 shape = SubResource("RectangleShape2D_n0xki")
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." index="3"]
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" index="0"]
-shape = SubResource("RectangleShape2D_i4o5t")
