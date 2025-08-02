@@ -7,8 +7,8 @@
 atlas = ExtResource("2_vnix4")
 region = Rect2(608, 192, 32, 32)
 
-[sub_resource type="Animation" id="Animation_2mc87"]
-resource_name = "water"
+[sub_resource type="Animation" id="Animation_cy3ue"]
+length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -37,8 +37,8 @@ tracks/0/keys = {
 "values": [Rect2(64, 256, 32, 32)]
 }
 
-[sub_resource type="Animation" id="Animation_cy3ue"]
-length = 0.001
+[sub_resource type="Animation" id="Animation_2mc87"]
+resource_name = "water"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true

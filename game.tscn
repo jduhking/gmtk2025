@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=4 uid="uid://b4knxaxcrnk1a"]
+[gd_scene load_steps=19 format=4 uid="uid://b4knxaxcrnk1a"]
 
 [ext_resource type="Script" uid="uid://bwbiwdmoex2vx" path="res://game.gd" id="1_7jktm"]
 [ext_resource type="PackedScene" uid="uid://cd7qumuu6sg52" path="res://Player/player.tscn" id="2_7jktm"]
@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://cp6o48bl07e26" path="res://main_camera.gd" id="9_vef74"]
 [ext_resource type="PackedScene" uid="uid://bjpfr3i1l7c2e" path="res://Blocks/Button Block/button_block.tscn" id="11_iotsf"]
 [ext_resource type="PackedScene" uid="uid://dp3btvga2l6d3" path="res://Clock/clock.tscn" id="11_mfdv2"]
+[ext_resource type="PackedScene" uid="uid://brvqalor3ktev" path="res://Blocks/Gate Block/gate_block.tscn" id="12_lc2xo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_feb5d"]
 texture = ExtResource("2_e2o6t")
@@ -284,18 +285,17 @@ tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_feb5d")
 sources/1 = SubResource("TileSetScenesCollectionSource_feb5d")
 
-[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_mfdv2"]
-resource_name = "tiles"
-scenes/1/scene = ExtResource("6_j5wjh")
-scenes/2/scene = ExtResource("5_ryrav")
-scenes/3/scene = ExtResource("4_fc0e3")
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_lc2xo"]
+resource_name = "blocks"
+scenes/1/scene = ExtResource("5_ryrav")
+scenes/2/scene = ExtResource("6_j5wjh")
 
-[sub_resource type="TileSet" id="TileSet_mfdv2"]
+[sub_resource type="TileSet" id="TileSet_lc2xo"]
 resource_local_to_scene = true
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 0
-sources/0 = SubResource("TileSetScenesCollectionSource_mfdv2")
+sources/0 = SubResource("TileSetScenesCollectionSource_lc2xo")
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_7jktm")
@@ -365,8 +365,8 @@ tile_set = SubResource("TileSet_80nbo")
 
 [node name="Foreground" type="TileMapLayer" parent="Tiles"]
 position = Vector2(-1, 0)
-tile_map_data = PackedByteArray("AAACAAIAAAAAAAAAAQADAAIAAAAAAAAAAQAEAAIAAAAAAAAAAQAFAAIAAAAAAAAAAQAGAAIAAAAAAAAAAQAHAAIAAAAAAAAAAQABAAIAAAAAAAAAAQAIAAIAAAAAAAAAAQAUAAQAAAAAAAAAAgAiAAYAAAAAAAAAAgA=")
-tile_set = SubResource("TileSet_mfdv2")
+tile_map_data = PackedByteArray("AAAUAAQAAAAAAAAAAQABAAIAAAAAAAAAAgACAAIAAAAAAAAAAgADAAIAAAAAAAAAAgAEAAIAAAAAAAAAAgAFAAIAAAAAAAAAAgAGAAIAAAAAAAAAAgAHAAIAAAAAAAAAAgAIAAIAAAAAAAAAAgAiAAYAAAAAAAAAAQA=")
+tile_set = SubResource("TileSet_lc2xo")
 
 [node name="Level1" type="Node2D" parent="Tiles"]
 
@@ -386,8 +386,36 @@ position = Vector2(544, 64)
 [node name="Rock" parent="Tiles/Level3" instance=ExtResource("4_fc0e3")]
 position = Vector2(1088, 160)
 
-[node name="ButtonBlock" parent="Tiles/Level3" instance=ExtResource("11_iotsf")]
+[node name="ButtonBlock" parent="Tiles/Level3" node_paths=PackedStringArray("gates") instance=ExtResource("11_iotsf")]
 position = Vector2(1088, 96)
+gates = [NodePath("../GateBlock"), NodePath("../GateBlock2"), NodePath("../GateBlock3"), NodePath("../GateBlock4"), NodePath("../GateBlock5"), NodePath("../GateBlock6"), NodePath("../GateBlock7"), NodePath("../GateBlock8")]
+
+[node name="GateBlock" parent="Tiles/Level3" instance=ExtResource("12_lc2xo")]
+position = Vector2(1184, 64)
+
+[node name="GateBlock2" parent="Tiles/Level3" instance=ExtResource("12_lc2xo")]
+position = Vector2(1216, 64)
+
+[node name="GateBlock3" parent="Tiles/Level3" instance=ExtResource("12_lc2xo")]
+position = Vector2(1152, 64)
+
+[node name="GateBlock4" parent="Tiles/Level3" instance=ExtResource("12_lc2xo")]
+position = Vector2(1152, 96)
+
+[node name="GateBlock5" parent="Tiles/Level3" instance=ExtResource("12_lc2xo")]
+position = Vector2(1152, 128)
+
+[node name="GateBlock6" parent="Tiles/Level3" instance=ExtResource("12_lc2xo")]
+position = Vector2(1184, 128)
+
+[node name="GateBlock7" parent="Tiles/Level3" instance=ExtResource("12_lc2xo")]
+position = Vector2(1216, 128)
+
+[node name="GateBlock8" parent="Tiles/Level3" instance=ExtResource("12_lc2xo")]
+position = Vector2(1216, 96)
+
+[node name="Clock" parent="Tiles/Level3" instance=ExtResource("11_mfdv2")]
+position = Vector2(1201, 111)
 
 [node name="MainCamera" type="Camera2D" parent="."]
 position = Vector2(128, 128)

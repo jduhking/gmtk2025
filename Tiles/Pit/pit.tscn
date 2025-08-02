@@ -8,8 +8,8 @@
 atlas = ExtResource("3_i4o5t")
 region = Rect2(384, 64, 32, 32)
 
-[sub_resource type="Animation" id="Animation_i4o5t"]
-resource_name = "empty"
+[sub_resource type="Animation" id="Animation_sh3db"]
+length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -23,8 +23,8 @@ tracks/0/keys = {
 "values": [Rect2(384, 64, 32, 32)]
 }
 
-[sub_resource type="Animation" id="Animation_u7hph"]
-resource_name = "water"
+[sub_resource type="Animation" id="Animation_i4o5t"]
+resource_name = "empty"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -35,7 +35,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Rect2(448, 192, 32, 32)]
+"values": [Rect2(384, 64, 32, 32)]
 }
 
 [sub_resource type="Animation" id="Animation_74srr"]
@@ -53,8 +53,8 @@ tracks/0/keys = {
 "values": [Rect2(672, 64, 32, 32)]
 }
 
-[sub_resource type="Animation" id="Animation_sh3db"]
-length = 0.001
+[sub_resource type="Animation" id="Animation_u7hph"]
+resource_name = "water"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -65,7 +65,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Rect2(384, 64, 32, 32)]
+"values": [Rect2(448, 192, 32, 32)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_sh3db"]
