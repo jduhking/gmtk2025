@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://ba68e5done27t"]
 
-[ext_resource type="Script" uid="uid://8dtl47mpeink" path="res://Blocks/Push Plant/push_plant.gd" id="1_o8hns"]
+[ext_resource type="Script" uid="uid://8dtl47mpeink" path="res://Blocks/Push Plant/push_plant.gd" id="1_8m2qi"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_jd7ha"]
 size = Vector2(32, 32)
@@ -9,10 +9,10 @@ size = Vector2(32, 32)
 resource_local_to_scene = true
 size = Vector2(31, 31)
 
-[node name="PushPlant" type="CharacterBody2D"]
+[node name="PushPlantUp" type="CharacterBody2D"]
 z_index = 2
 collision_mask = 0
-script = ExtResource("1_o8hns")
+script = ExtResource("1_8m2qi")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = SubResource("PlaceholderTexture2D_jd7ha")

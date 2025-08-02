@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://v2dfhccc6t4l"]
+
+[ext_resource type="PackedScene" uid="uid://ba68e5done27t" path="res://Blocks/Push Plant/push_plant_up.tscn" id="1_0g5bj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0llk"]
+resource_local_to_scene = true
+size = Vector2(31, 31)
+
+[node name="PushPlantDown" instance=ExtResource("1_0g5bj")]
+direction = Vector2(0, 1)
+
+[node name="CollisionShape2D" parent="." index="1"]
+shape = SubResource("RectangleShape2D_d0llk")

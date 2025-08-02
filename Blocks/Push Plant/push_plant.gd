@@ -6,11 +6,17 @@ enum PlantPart { SEED, TOP, STEM }
 @export var current_part : PlantPart = PlantPart.SEED
 @export var direction : Vector2 = GameManager.DIRECTION.UP
 
-
 var seasons_passed : int = 1
 const MAX_SEASONS : int = 3
 
 var segments : Array = []
+
+var direction_to_type := {
+	GameManager.DIRECTION.UP: GameManager.game_objects.push_plant_up,
+	GameManager.DIRECTION.RIGHT: GameManager.game_objects.push_plant_right,
+	GameManager.DIRECTION.DOWN: GameManager.game_objects.push_plant_down,
+	GameManager.DIRECTION.LEFT: GameManager.game_objects.push_plant_left,
+}
 
 func _ready() -> void:
 	GameManager.season_changed.connect(_on_season_changed)
@@ -30,16 +36,16 @@ func sprout():
 	match seasons_passed:
 		1:
 			var top_point : Vector2 = current_position + direction * GameManager.TILE_SIZE
-			var spawn : PushPlant = GameManager.spawn(GameManager.game_objects.push_plant_block, top_point) 
+			var spawn : PushPlant = GameManager.spawn(direction_to_type[direction], top_point) 
 			spawn.current_part = PlantPart.TOP
 			segments.append(spawn)
 			move_obstacles(top_point)
 				
 		2:
 			var top_point : Vector2 = current_position + direction * GameManager.TILE_SIZE * 2
-			var spawn_1 : PushPlant = GameManager.spawn(GameManager.game_objects.push_plant_block, current_position + direction * GameManager.TILE_SIZE) 
+			var spawn_1 : PushPlant = GameManager.spawn(direction_to_type[direction], current_position + direction * GameManager.TILE_SIZE) 
 			spawn_1.current_part = PlantPart.STEM
-			var spawn_2 : PushPlant = GameManager.spawn(GameManager.game_objects.push_plant_block, top_point) 
+			var spawn_2 : PushPlant = GameManager.spawn(direction_to_type[direction], top_point) 
 			spawn_2.current_part = PlantPart.TOP
 			segments.append(spawn_1)
 			segments.append(spawn_2)

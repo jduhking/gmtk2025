@@ -1,16 +1,22 @@
-[gd_scene load_steps=8 format=3 uid="uid://rccof0oov4le"]
+[gd_scene load_steps=11 format=3 uid="uid://rccof0oov4le"]
 
 [ext_resource type="Script" uid="uid://blh2b6r4w0pu6" path="res://game_manager.gd" id="1_70yv6"]
 [ext_resource type="PackedScene" uid="uid://cisopm06a0eu0" path="res://Blocks/Bomb Plant/bomb_plant.tscn" id="2_d5upp"]
-[ext_resource type="PackedScene" uid="uid://ba68e5done27t" path="res://Blocks/Push Plant/push_plant.tscn" id="2_o2178"]
+[ext_resource type="PackedScene" uid="uid://ba68e5done27t" path="res://Blocks/Push Plant/push_plant_up.tscn" id="2_o2178"]
 [ext_resource type="Script" uid="uid://don85efduaov1" path="res://game_objects.gd" id="2_smx3j"]
 [ext_resource type="PackedScene" uid="uid://cdh4miej5myoh" path="res://Blocks/Water Block/flow_block.tscn" id="3_shwjl"]
+[ext_resource type="PackedScene" uid="uid://v2dfhccc6t4l" path="res://Blocks/Push Plant/push_plant_down.tscn" id="4_gth8u"]
+[ext_resource type="PackedScene" uid="uid://bafxwdh2n87qk" path="res://Blocks/Push Plant/push_plant_left.tscn" id="5_dq8jp"]
 [ext_resource type="PackedScene" uid="uid://cndkpgigcnyhw" path="res://Blocks/Water Block/water_block.tscn" id="6_eakoi"]
+[ext_resource type="PackedScene" uid="uid://bwfaj5o3nkc6t" path="res://Blocks/Push Plant/push_plant_right.tscn" id="6_yawsv"]
 
 [sub_resource type="Resource" id="Resource_o2178"]
 resource_local_to_scene = true
 script = ExtResource("2_smx3j")
-push_plant_block = ExtResource("2_o2178")
+push_plant_up = ExtResource("2_o2178")
+push_plant_down = ExtResource("4_gth8u")
+push_plant_left = ExtResource("5_dq8jp")
+push_plant_right = ExtResource("6_yawsv")
 bomb_plant_block = ExtResource("2_d5upp")
 water_block = ExtResource("6_eakoi")
 flow_block = ExtResource("3_shwjl")

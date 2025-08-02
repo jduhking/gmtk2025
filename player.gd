@@ -6,8 +6,8 @@ extends CharacterBody2D
 @export var block : Block
 @export var seeds : int = 99999
 
-enum SEED { PUSH, BOMB }
-var current_seed : SEED = SEED.PUSH
+enum SEED { UP, RIGHT, DOWN, LEFT, BOMB }
+var current_seed : SEED = SEED.UP
 
 var push_time : float = 0.2
 var push_elapsed_time : float = 0
@@ -59,10 +59,16 @@ func push_rock(delta : float):
 				
 func plant_seed(pos : Vector2):
 	pos = GameManager.get_grid_position(pos)
-	#print("planting at pos: ", pos)
+	print("seed: %s " % SEED.keys()[current_seed])
 	if (is_standing_on_soil(pos) and GameManager.is_grow()) or GameManager.debug_mode:
-		if current_seed == SEED.PUSH:
-			GameManager.spawn(GameManager.game_objects.push_plant_block, pos)
+		if current_seed == SEED.UP:
+			GameManager.spawn(GameManager.game_objects.push_plant_up, pos)
+		elif current_seed == SEED.RIGHT:
+			GameManager.spawn(GameManager.game_objects.push_plant_right, pos)
+		elif current_seed == SEED.DOWN:
+			GameManager.spawn(GameManager.game_objects.push_plant_down, pos)
+		elif current_seed == SEED.LEFT:
+			GameManager.spawn(GameManager.game_objects.push_plant_left, pos)
 		else:
 			GameManager.spawn(GameManager.game_objects.bomb_plant_block, pos)
 
