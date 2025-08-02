@@ -315,6 +315,9 @@ position = Vector2(160, -32)
 [node name="MaxY" parent="Bounds/Area" index="3"]
 position = Vector2(160, 172)
 
+[node name="SpawnPoint" parent="Bounds/Area" index="4"]
+position = Vector2(160, 128)
+
 [node name="Area2" parent="Bounds" instance=ExtResource("2_hve3p")]
 
 [node name="MinX" parent="Bounds/Area2" index="0"]
@@ -328,6 +331,9 @@ position = Vector2(544, -32)
 
 [node name="MaxY" parent="Bounds/Area2" index="3"]
 position = Vector2(544, 256)
+
+[node name="SpawnPoint" parent="Bounds/Area2" index="4"]
+position = Vector2(576, 192)
 
 [node name="Player" parent="." instance=ExtResource("2_7jktm")]
 position = Vector2(576, 192)

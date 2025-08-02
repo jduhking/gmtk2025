@@ -64,7 +64,8 @@ func change_state(new_state : GameState):
 		GameState.GAMEOVER:
 			print("Game Over!")
 		GameState.WIN:
-			pass
+			print("Level %d complete " % (current_level + 1))
+			go_to_level(min(current_level + 1, MAX_LEVELS))
 			
 func change_season(new_season : SEASON):
 	current_season = new_season
@@ -157,6 +158,15 @@ func is_freeze() -> bool:
 	
 func is_rain() -> bool:
 	return current_season == SEASON.RAIN
+
+func go_to_level(level : int):
+	var area : Area = GameManager.bounds[level]
+	GameManager.cam.update_bounds(area.max_y, area.min_y, area.max_x, area.min_x)
+	GameManager.player.global_position = area.spawn_point
+	total_elapsed_time = 0
+	change_season(SEASON.GROW)
+	change_state(GameState.GAME)
+	
 	
 	
 	

@@ -12,3 +12,5 @@ script = ExtResource("1_jrvae")
 [node name="MinY" type="Node2D" parent="."]
 
 [node name="MaxY" type="Node2D" parent="."]
+
+[node name="SpawnPoint" type="Node2D" parent="."]
