@@ -5,7 +5,15 @@ const NUM_SEASONS : int = 4
 enum SEASON { GROW, HOT, RAIN, FREEZE }
 enum GameState { NONE, GAME, GAMEOVER, WIN }
 
+
+var current_level : int = 0
+const MAX_LEVELS : int = 15
+
+var bounds : Array[Area]
+
 var game : Game
+var player : Player
+var cam : MainCamera
 
 @export var game_objects : GameObjects
 

@@ -4,13 +4,19 @@ extends Block
 @onready var animator : AnimationPlayer = $AnimationPlayer
 
 @export var max_steps : int = 10
-var directions = [GameManager.DIRECTION.UP, GameManager.DIRECTION.DOWN, GameManager.DIRECTION.LEFT, GameManager.DIRECTION.RIGHT]
-
+var directions : Array = [GameManager.DIRECTION.UP, GameManager.DIRECTION.DOWN, GameManager.DIRECTION.LEFT, GameManager.DIRECTION.RIGHT]
+var current_dirs : Array
 enum WaterState { WATER, FREEZE }
 var current_state : WaterState = WaterState.WATER
 
 var count : int = 0
 var flow_tiles : Array = []
+
+func _ready() -> void:
+	super()
+	GameManager.season_updated.connect(_on_season_updated)
+	GameManager.season_changed.connect(_on_season_changed)
+	change_state(WaterState.WATER)
 
 func _on_season_changed(new_season : GameManager.SEASON):
 	if GameManager.is_hot():
@@ -31,12 +37,9 @@ func change_state(new_state : WaterState):
 	match new_state:
 		WaterState.WATER:
 			animator.play("water")
+			current_dirs = directions.duplicate(true)
 		WaterState.FREEZE:
 			animator.play("freeze")
-
-func _ready() -> void:
-	GameManager.season_updated.connect(_on_season_updated)
-	GameManager.season_changed.connect(_on_season_changed)
 
 func _on_season_updated(elapsed_time : float):
 	if GameManager.is_rain():
@@ -45,12 +48,21 @@ func _on_season_updated(elapsed_time : float):
 			
 func spawn_flow_tile():
 	count += 1
-	for dir in directions:
+	var dirs_to_remove = []
+	for dir in current_dirs:
 		var target_location : Vector2 = GameManager.get_grid_position(global_position) + dir * count * GameManager.TILE_SIZE
+		if !GameManager.is_tile_occupied(target_location, 1):
+			dirs_to_remove.append(dir)
+			continue
 		var result = GameManager.is_tile_occupied(target_location)
 		if result:
 			var block = result[0].collider.owner as Block
 			if block and block.block_type == BlockType.ROCK:
-				block.move(dir, 1)
+				if !block.move(dir, 1):
+					dirs_to_remove.append(dir)
+					continue
 		flow_tiles.append(GameManager.spawn(GameManager.game_objects.flow_block, target_location))
-		
+	
+	if dirs_to_remove.size() > 0:
+		for dir in dirs_to_remove:
+			current_dirs.erase(dir)

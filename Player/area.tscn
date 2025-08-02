@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://couxd6fi5uj0g"]
+
+[node name="Area" type="Node2D"]
+
+[node name="MinX" type="Node2D" parent="."]
+
+[node name="MaxX" type="Node2D" parent="."]
+
+[node name="MinY" type="Node2D" parent="."]
+
+[node name="MaxY" type="Node2D" parent="."]

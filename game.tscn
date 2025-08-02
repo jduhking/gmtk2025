@@ -1,13 +1,16 @@
-[gd_scene load_steps=12 format=4 uid="uid://b4knxaxcrnk1a"]
+[gd_scene load_steps=15 format=4 uid="uid://b4knxaxcrnk1a"]
 
 [ext_resource type="Script" uid="uid://bwbiwdmoex2vx" path="res://game.gd" id="1_7jktm"]
 [ext_resource type="PackedScene" uid="uid://cd7qumuu6sg52" path="res://Player/player.tscn" id="2_7jktm"]
 [ext_resource type="Texture2D" uid="uid://dpjgrxj67ydr1" path="res://Jam-tilemap.png" id="2_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://couxd6fi5uj0g" path="res://Player/area.tscn" id="2_hve3p"]
 [ext_resource type="PackedScene" uid="uid://cjlspqxbrhquq" path="res://Tiles/Grass/grass_tile.tscn" id="3_feb5d"]
+[ext_resource type="Script" uid="uid://cuqo80vvsr6aj" path="res://Player/area.gd" id="3_mfdv2"]
 [ext_resource type="PackedScene" uid="uid://dsvld6fry4b0x" path="res://Blocks/Rock/rock.tscn" id="4_fc0e3"]
 [ext_resource type="PackedScene" uid="uid://bham3scpxr35t" path="res://Tiles/Soil/soil_tile.tscn" id="5_ryrav"]
 [ext_resource type="PackedScene" uid="uid://c8la46hmov6mr" path="res://Tiles/Pit/pit.tscn" id="6_j5wjh"]
 [ext_resource type="PackedScene" uid="uid://cndkpgigcnyhw" path="res://Blocks/Water Block/water_block.tscn" id="7_eow3j"]
+[ext_resource type="Script" uid="uid://cp6o48bl07e26" path="res://main_camera.gd" id="9_vef74"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_feb5d"]
 texture = ExtResource("2_e2o6t")
@@ -222,6 +225,23 @@ sources/1 = SubResource("TileSetScenesCollectionSource_feb5d")
 [node name="Game" type="Node2D"]
 script = ExtResource("1_7jktm")
 
+[node name="Bounds" type="Node2D" parent="."]
+
+[node name="Area" parent="Bounds" instance=ExtResource("2_hve3p")]
+script = ExtResource("3_mfdv2")
+
+[node name="MinX" parent="Bounds/Area" index="0"]
+position = Vector2(-32, 96)
+
+[node name="MaxX" parent="Bounds/Area" index="1"]
+position = Vector2(352, 96)
+
+[node name="MinY" parent="Bounds/Area" index="2"]
+position = Vector2(160, -32)
+
+[node name="MaxY" parent="Bounds/Area" index="3"]
+position = Vector2(160, 224)
+
 [node name="Player" parent="." node_paths=PackedStringArray("block") instance=ExtResource("2_7jktm")]
 position = Vector2(118, 123)
 block = NodePath("../Tiles/Rock")
@@ -230,11 +250,16 @@ block = NodePath("../Tiles/Rock")
 
 [node name="Ground" type="TileMapLayer" parent="Tiles"]
 z_index = -1
-tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAQABAAAAAQAAAAAAAQAAAAEAAQAAAAAAAQAAAAIAAQAAAAAAAQAAAAMAAQAAAAAAAQABAAEAAQAAAAAAAQABAAIAAQAAAAAAAQABAAMAAQAAAAAAAQACAAAAAQAAAAAAAQACAAEAAQAAAAAAAQACAAIAAQAAAAAAAQACAAMAAQAAAAAAAQADAAAAAQAAAAAAAQADAAEAAQAAAAAAAQADAAIAAQAAAAAAAQADAAMAAQAAAAAAAQAEAAAAAQAAAAAAAQAEAAEAAQAAAAAAAQAEAAIAAQAAAAAAAQAEAAMAAQAAAAAAAQAFAAAAAQAAAAAAAQAFAAEAAQAAAAAAAQAFAAIAAQAAAAAAAQAFAAMAAQAAAAAAAQAAAAQAAQAAAAAAAQAAAAUAAQAAAAAAAQABAAQAAQAAAAAAAQABAAUAAQAAAAAAAQACAAQAAQAAAAAAAQACAAUAAQAAAAAAAwADAAQAAQAAAAAAAQADAAUAAQAAAAAAAQAEAAQAAQAAAAAAAQAEAAUAAQAAAAAAAQAFAAQAAQAAAAAAAgAFAAUAAQAAAAAAAQAGAAAAAQAAAAAAAQAGAAEAAQAAAAAAAQAGAAIAAQAAAAAAAQAGAAMAAQAAAAAAAQAGAAQAAQAAAAAAAQAGAAUAAQAAAAAAAQAHAAAAAQAAAAAAAQAHAAEAAQAAAAAAAQAHAAIAAQAAAAAAAQAHAAMAAQAAAAAAAwAHAAQAAQAAAAAAAQAHAAUAAQAAAAAAAwAIAAAAAQAAAAAAAQAIAAEAAQAAAAAAAQAIAAIAAQAAAAAAAQAIAAMAAQAAAAAAAQAIAAQAAQAAAAAAAQAIAAUAAQAAAAAAAQAJAAAAAQAAAAAAAQAJAAEAAQAAAAAAAQAJAAIAAQAAAAAAAQAJAAMAAQAAAAAAAQAJAAQAAQAAAAAAAQAJAAUAAQAAAAAAAQA=")
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAQABAAAAAQAAAAAAAQAAAAEAAQAAAAAAAQAAAAIAAQAAAAAAAQAAAAMAAQAAAAAAAQABAAEAAQAAAAAAAQABAAIAAQAAAAAAAQABAAMAAQAAAAAAAQACAAAAAQAAAAAAAQACAAEAAQAAAAAAAQACAAIAAQAAAAAAAQACAAMAAQAAAAAAAQADAAAAAQAAAAAAAQADAAEAAQAAAAAAAQADAAIAAQAAAAAAAQADAAMAAQAAAAAAAQAEAAAAAQAAAAAAAQAEAAEAAQAAAAAAAQAEAAIAAQAAAAAAAQAEAAMAAQAAAAAAAQAFAAAAAQAAAAAAAQAFAAEAAQAAAAAAAQAFAAIAAQAAAAAAAQAFAAMAAQAAAAAAAQAAAAQAAQAAAAAAAQAAAAUAAQAAAAAAAQABAAQAAQAAAAAAAQABAAUAAQAAAAAAAQACAAQAAQAAAAAAAQACAAUAAQAAAAAAAwADAAQAAQAAAAAAAQADAAUAAQAAAAAAAQAEAAQAAQAAAAAAAQAEAAUAAQAAAAAAAQAFAAQAAQAAAAAAAgAFAAUAAQAAAAAAAQAGAAAAAQAAAAAAAQAGAAIAAQAAAAAAAQAGAAMAAQAAAAAAAQAGAAQAAQAAAAAAAQAGAAUAAQAAAAAAAQAHAAAAAQAAAAAAAQAHAAEAAQAAAAAAAQAHAAIAAQAAAAAAAQAHAAMAAQAAAAAAAwAHAAQAAQAAAAAAAQAHAAUAAQAAAAAAAwAIAAAAAQAAAAAAAQAIAAEAAQAAAAAAAQAIAAIAAQAAAAAAAQAIAAMAAQAAAAAAAQAIAAQAAQAAAAAAAQAIAAUAAQAAAAAAAQAJAAAAAQAAAAAAAQAJAAEAAQAAAAAAAQAJAAIAAQAAAAAAAQAJAAMAAQAAAAAAAQAJAAQAAQAAAAAAAQAJAAUAAQAAAAAAAQA=")
 tile_set = SubResource("TileSet_80nbo")
 
 [node name="Rock" parent="Tiles" instance=ExtResource("4_fc0e3")]
-position = Vector2(160, 96)
+position = Vector2(160, 64)
 
 [node name="WaterBlock" parent="Tiles" instance=ExtResource("7_eow3j")]
 position = Vector2(32, 32)
+
+[node name="MainCamera" type="Camera2D" parent="."]
+script = ExtResource("9_vef74")
+
+[editable path="Bounds/Area"]

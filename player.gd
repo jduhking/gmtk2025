@@ -10,7 +10,7 @@ enum SEED { PUSH, BOMB }
 var current_seed : SEED = SEED.PUSH
 
 func _ready() -> void:
-	pass
+	GameManager.player = self
 	#print("current tile: ", snapped(global_position, GameManager.TILE_SIZE * Vector2.ONE))
 
 func _physics_process(delta: float) -> void:
