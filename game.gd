@@ -5,6 +5,9 @@ extends Node2D
 
 func _ready() -> void:
 	GameManager.game = self
+	GameManager.bounds.clear()
 	for child : Area in bounds.get_children():
 		GameManager.bounds.push_back(child)
-	GameManager.go_to_level(GameManager.current_level)
+		
+	print("bounds: ", GameManager.bounds)
+	GameManager.change_state(GameManager.GameState.GAME)

@@ -24,7 +24,6 @@ func _ready():
 	screen_height = get_viewport_rect().size.y
 	var rest_position = Vector2(clampf(follow.global_position.x, real_min_x, real_max_x), clampf(follow.global_position.y, real_min_y, real_max_y))
 	
-	
 func _physics_process(delta):
 	update_state(delta)
 		
@@ -51,18 +50,3 @@ func update_bounds_node(max_y : NodePath, min_y : NodePath, max_x : NodePath, mi
 	real_min_y = get_node(min_y).global_position.y + 0.5 * (screen_height * 1.0/zoom.y)
 	real_max_x = get_node(max_x).global_position.x - 0.5 * (screen_width * 1.0/zoom.x)
 	real_min_x = get_node(min_x).global_position.x + 0.5 * (screen_width * 1.0/zoom.x)
-	
-
-func go_to_new_area(level : int):
-	var min = GameManager.bounds[level-1][0]
-	var max = GameManager.bounds[level-1][1]
-	
-	update_bounds(max.y,  min.y, max.x, min.x)
-	#print("bounds: min x: ", min.x, " max x: ", max.x, " min y: ", min.y, "max y: ", max.y)
-	var rest_position = Vector2(
-			clampf(follow.global_position.x,	min.x, max.x),
-			clampf(follow.global_position.y, min.y, max.y)
-			)
-	#force_zoom(1)
-	GameManager.cam.global_position = rest_position 
-	

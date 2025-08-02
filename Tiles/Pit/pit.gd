@@ -25,3 +25,8 @@ func change_state(new_state : PitState):
 		PitState.FREEZE:
 			animator.play("freeze")
 			
+func _on_body_entered(body):
+	if body is Player and current_state == PitState.EMPTY:
+		body.died.emit()
+		
+			

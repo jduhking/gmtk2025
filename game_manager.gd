@@ -60,9 +60,10 @@ func change_state(new_state : GameState):
 	current_state = new_state
 	match new_state:
 		GameState.GAME:
-			pass
+			GameManager.go_to_level(GameManager.current_level)
 		GameState.GAMEOVER:
 			print("Game Over!")
+			restart_level()
 		GameState.WIN:
 			print("Level %d complete " % (current_level + 1))
 			go_to_level(min(current_level + 1, MAX_LEVELS))
@@ -162,13 +163,26 @@ func is_rain() -> bool:
 	return current_season == SEASON.RAIN
 
 func go_to_level(level : int):
+	print("going to level: ", level)
 	var area : Area = GameManager.bounds[level]
+	print("area selected: ", area)
 	GameManager.cam.update_bounds(area.max_y, area.min_y, area.max_x, area.min_x)
 	GameManager.player.global_position = area.spawn_point
 	total_elapsed_time = 0
 	change_season(SEASON.GROW)
-	change_state(GameState.GAME)
 	
+func _really_restart_level():
 	
+	var scene_tree = get_tree().current_scene
+	if scene_tree != null:
+		scene_tree.free()
 	
+	var game_scene = load("res://game.tscn").instantiate()
+	get_tree().root.add_child(game_scene)
+	get_tree().current_scene = game_scene
 	
+
+
+	
+func restart_level():
+	call_deferred("_really_restart_level")

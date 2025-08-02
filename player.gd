@@ -12,8 +12,11 @@ var current_seed : SEED = SEED.UP
 var push_time : float = 0.2
 var push_elapsed_time : float = 0
 
+signal died
+
 func _ready() -> void:
 	GameManager.player = self
+	died.connect(_on_death)
 	#print("current tile: ", snapped(global_position, GameManager.TILE_SIZE * Vector2.ONE))
 
 func _physics_process(delta: float) -> void:
@@ -81,3 +84,9 @@ func is_standing_on_soil(pos : Vector2):
 func toggle_seed():
 	current_seed = (current_seed + 1) % SEED.size()
 	print("current seed: ", SEED.keys()[current_seed])
+	
+func _on_death():
+	visible = false
+	set_physics_process(false)
+	GameManager.change_state(GameManager.GameState.GAMEOVER)
+	
