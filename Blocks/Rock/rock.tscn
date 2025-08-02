@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://qvh1mamdy3ft" path="res://Blocks/Rock/rock.gd" id="1_dd376"]
 [ext_resource type="Texture2D" uid="uid://dpjgrxj67ydr1" path="res://Jam-tilemap.png" id="2_dd376"]
-[ext_resource type="Script" uid="uid://b5fbtnpkv0l7j" path="res://Blocks/Rock/explodable_component.gd" id="3_tgcej"]
+[ext_resource type="Script" uid="uid://b5fbtnpkv0l7j" path="res://explodable_component.gd" id="3_tgcej"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tgcej"]
 atlas = ExtResource("2_dd376")

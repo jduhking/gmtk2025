@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ceua4pkb6whey" path="res://Tiles/tile.tscn" id="1_nhika"]
 [ext_resource type="Texture2D" uid="uid://dpjgrxj67ydr1" path="res://Jam-tilemap.png" id="2_bfmft"]
-[ext_resource type="Script" uid="uid://b5fbtnpkv0l7j" path="res://Blocks/Rock/explodable_component.gd" id="3_1nb5s"]
+[ext_resource type="Script" uid="uid://b5fbtnpkv0l7j" path="res://explodable_component.gd" id="3_1nb5s"]
 [ext_resource type="PackedScene" uid="uid://bham3scpxr35t" path="res://Tiles/Soil/soil_tile.tscn" id="4_i1w6c"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1nb5s"]

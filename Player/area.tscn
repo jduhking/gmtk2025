@@ -1,6 +1,9 @@
-[gd_scene format=3 uid="uid://couxd6fi5uj0g"]
+[gd_scene load_steps=2 format=3 uid="uid://couxd6fi5uj0g"]
+
+[ext_resource type="Script" uid="uid://cuqo80vvsr6aj" path="res://Player/area.gd" id="1_jrvae"]
 
 [node name="Area" type="Node2D"]
+script = ExtResource("1_jrvae")
 
 [node name="MinX" type="Node2D" parent="."]
 

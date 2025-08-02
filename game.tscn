@@ -5,12 +5,12 @@
 [ext_resource type="Texture2D" uid="uid://dpjgrxj67ydr1" path="res://Jam-tilemap.png" id="2_e2o6t"]
 [ext_resource type="PackedScene" uid="uid://couxd6fi5uj0g" path="res://Player/area.tscn" id="2_hve3p"]
 [ext_resource type="PackedScene" uid="uid://cjlspqxbrhquq" path="res://Tiles/Grass/grass_tile.tscn" id="3_feb5d"]
-[ext_resource type="Script" uid="uid://cuqo80vvsr6aj" path="res://Player/area.gd" id="3_mfdv2"]
 [ext_resource type="PackedScene" uid="uid://dsvld6fry4b0x" path="res://Blocks/Rock/rock.tscn" id="4_fc0e3"]
 [ext_resource type="PackedScene" uid="uid://bham3scpxr35t" path="res://Tiles/Soil/soil_tile.tscn" id="5_ryrav"]
 [ext_resource type="PackedScene" uid="uid://c8la46hmov6mr" path="res://Tiles/Pit/pit.tscn" id="6_j5wjh"]
-[ext_resource type="PackedScene" uid="uid://cndkpgigcnyhw" path="res://Blocks/Water Block/water_block.tscn" id="7_eow3j"]
+[ext_resource type="PackedScene" uid="uid://6fal6yp3vmej" path="res://Blocks/boundary.tscn" id="8_mfdv2"]
 [ext_resource type="Script" uid="uid://cp6o48bl07e26" path="res://main_camera.gd" id="9_vef74"]
+[ext_resource type="PackedScene" uid="uid://dp3btvga2l6d3" path="res://Clock/clock.tscn" id="11_mfdv2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_feb5d"]
 texture = ExtResource("2_e2o6t")
@@ -210,12 +210,73 @@ texture = ExtResource("2_e2o6t")
 5:17/0 = 0
 14:17/0 = 0
 15:17/0 = 0
+7:14/0 = 0
+8:14/0 = 0
+9:14/0 = 0
+10:14/0 = 0
+10:15/0 = 0
+9:16/0 = 0
+8:16/0 = 0
+8:15/0 = 0
+7:15/0 = 0
+9:15/0 = 0
+10:16/0 = 0
+11:16/0 = 0
+11:17/0 = 0
+10:17/0 = 0
+9:17/0 = 0
+8:17/0 = 0
+2:10/0 = 0
+2:11/0 = 0
+3:11/0 = 0
+3:10/0 = 0
+4:10/0 = 0
+4:11/0 = 0
+5:11/0 = 0
+5:10/0 = 0
+15:1/0 = 0
+14:1/0 = 0
+14:0/0 = 0
+15:0/0 = 0
+16:0/0 = 0
+16:1/0 = 0
+17:1/0 = 0
+17:0/0 = 0
+17:2/0 = 0
+17:3/0 = 0
+16:3/0 = 0
+16:2/0 = 0
+18:1/0 = 0
+19:0/0 = 0
+18:0/0 = 0
+19:1/0 = 0
+19:2/0 = 0
+19:3/0 = 0
+18:3/0 = 0
+18:2/0 = 0
+17:4/0 = 0
+16:4/0 = 0
+15:4/0 = 0
+14:4/0 = 0
+14:5/0 = 0
+15:5/0 = 0
+16:5/0 = 0
+17:5/0 = 0
+17:6/0 = 0
+16:6/0 = 0
+16:7/0 = 0
+17:7/0 = 0
+17:8/0 = 0
+16:8/0 = 0
+16:9/0 = 0
+17:9/0 = 0
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_feb5d"]
 resource_name = "Ground Tiles"
 scenes/1/scene = ExtResource("3_feb5d")
 scenes/2/scene = ExtResource("5_ryrav")
 scenes/3/scene = ExtResource("6_j5wjh")
+scenes/4/scene = ExtResource("8_mfdv2")
 
 [sub_resource type="TileSet" id="TileSet_80nbo"]
 tile_size = Vector2i(32, 32)
@@ -226,6 +287,7 @@ sources/1 = SubResource("TileSetScenesCollectionSource_feb5d")
 resource_name = "tiles"
 scenes/1/scene = ExtResource("6_j5wjh")
 scenes/2/scene = ExtResource("5_ryrav")
+scenes/3/scene = ExtResource("4_fc0e3")
 
 [sub_resource type="TileSet" id="TileSet_mfdv2"]
 resource_local_to_scene = true
@@ -240,43 +302,64 @@ script = ExtResource("1_7jktm")
 [node name="Bounds" type="Node2D" parent="."]
 
 [node name="Area" parent="Bounds" instance=ExtResource("2_hve3p")]
-script = ExtResource("3_mfdv2")
 
 [node name="MinX" parent="Bounds/Area" index="0"]
-position = Vector2(-32, 96)
+position = Vector2(0, 96)
 
 [node name="MaxX" parent="Bounds/Area" index="1"]
-position = Vector2(352, 96)
+position = Vector2(320, 96)
 
 [node name="MinY" parent="Bounds/Area" index="2"]
 position = Vector2(160, -32)
 
 [node name="MaxY" parent="Bounds/Area" index="3"]
-position = Vector2(160, 224)
+position = Vector2(160, 172)
 
-[node name="Player" parent="." node_paths=PackedStringArray("block") instance=ExtResource("2_7jktm")]
-position = Vector2(118, 123)
-block = NodePath("../Tiles/Rock")
+[node name="Area2" parent="Bounds" instance=ExtResource("2_hve3p")]
+
+[node name="MinX" parent="Bounds/Area2" index="0"]
+position = Vector2(448, 0)
+
+[node name="MaxX" parent="Bounds/Area2" index="1"]
+position = Vector2(800, 0)
+
+[node name="MinY" parent="Bounds/Area2" index="2"]
+position = Vector2(544, -32)
+
+[node name="MaxY" parent="Bounds/Area2" index="3"]
+position = Vector2(544, 256)
+
+[node name="Player" parent="." instance=ExtResource("2_7jktm")]
+position = Vector2(576, 192)
 
 [node name="Tiles" type="Node2D" parent="."]
 
 [node name="Ground" type="TileMapLayer" parent="Tiles"]
 z_index = -1
-tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAQABAAAAAQAAAAAAAQAAAAEAAQAAAAAAAQAAAAIAAQAAAAAAAQAAAAMAAQAAAAAAAQABAAEAAQAAAAAAAQABAAIAAQAAAAAAAQABAAMAAQAAAAAAAQACAAAAAQAAAAAAAQACAAEAAQAAAAAAAQACAAIAAQAAAAAAAQACAAMAAQAAAAAAAQADAAAAAQAAAAAAAQADAAEAAQAAAAAAAQADAAIAAQAAAAAAAQADAAMAAQAAAAAAAQAEAAAAAQAAAAAAAQAEAAEAAQAAAAAAAQAEAAIAAQAAAAAAAQAEAAMAAQAAAAAAAQAFAAAAAQAAAAAAAQAFAAEAAQAAAAAAAQAFAAIAAQAAAAAAAQAFAAMAAQAAAAAAAQAAAAQAAQAAAAAAAQAAAAUAAQAAAAAAAQABAAQAAQAAAAAAAQABAAUAAQAAAAAAAQACAAQAAQAAAAAAAQADAAQAAQAAAAAAAQADAAUAAQAAAAAAAQAEAAQAAQAAAAAAAQAEAAUAAQAAAAAAAQAFAAUAAQAAAAAAAQAGAAAAAQAAAAAAAQAGAAIAAQAAAAAAAQAGAAMAAQAAAAAAAQAGAAQAAQAAAAAAAQAGAAUAAQAAAAAAAQAHAAAAAQAAAAAAAQAHAAEAAQAAAAAAAQAHAAIAAQAAAAAAAQAHAAQAAQAAAAAAAQAIAAAAAQAAAAAAAQAIAAEAAQAAAAAAAQAIAAIAAQAAAAAAAQAIAAMAAQAAAAAAAQAIAAQAAQAAAAAAAQAIAAUAAQAAAAAAAQAJAAAAAQAAAAAAAQAJAAEAAQAAAAAAAQAJAAIAAQAAAAAAAQAJAAMAAQAAAAAAAQAJAAQAAQAAAAAAAQAJAAUAAQAAAAAAAQAGAAEAAQAAAAAAAQACAAUAAQAAAAAAAQAHAAUAAQAAAAAAAQAHAAMAAQAAAAAAAQAFAAQAAQAAAAAAAQA=")
+tile_map_data = PackedByteArray("AAABAAAAAQAAAAAAAQABAAIAAQAAAAAAAQABAAMAAQAAAAAAAQACAAAAAQAAAAAAAQACAAEAAQAAAAAAAQACAAIAAQAAAAAAAQACAAMAAQAAAAAAAQADAAAAAQAAAAAAAQADAAEAAQAAAAAAAQADAAIAAQAAAAAAAQADAAMAAQAAAAAAAQAEAAAAAQAAAAAAAQAEAAEAAQAAAAAAAQAEAAIAAQAAAAAAAQAEAAMAAQAAAAAAAQAFAAAAAQAAAAAAAQAFAAEAAQAAAAAAAQAFAAIAAQAAAAAAAQAFAAMAAQAAAAAAAQABAAQAAQAAAAAAAQACAAQAAQAAAAAAAQADAAQAAQAAAAAAAQAEAAQAAQAAAAAAAQAGAAAAAQAAAAAAAQAGAAIAAQAAAAAAAQAGAAMAAQAAAAAAAQAGAAQAAQAAAAAAAQAHAAAAAQAAAAAAAQAHAAEAAQAAAAAAAQAHAAIAAQAAAAAAAQAHAAQAAQAAAAAAAQAIAAAAAQAAAAAAAQAIAAEAAQAAAAAAAQAIAAIAAQAAAAAAAQAIAAMAAQAAAAAAAQAIAAQAAQAAAAAAAQAGAAEAAQAAAAAAAQAHAAMAAQAAAAAAAQAFAAQAAQAAAAAAAQABAAEAAQAAAAAAAQAQAAEAAQAAAAAAAQAQAAIAAQAAAAAAAQAQAAUAAQAAAAAAAQAQAAYAAQAAAAAAAQARAAEAAQAAAAAAAQARAAIAAQAAAAAAAQARAAUAAQAAAAAAAQARAAYAAQAAAAAAAQASAAEAAQAAAAAAAQASAAIAAQAAAAAAAQASAAUAAQAAAAAAAQASAAYAAQAAAAAAAQATAAEAAQAAAAAAAQATAAIAAQAAAAAAAQATAAUAAQAAAAAAAQATAAYAAQAAAAAAAQAUAAEAAQAAAAAAAQAUAAIAAQAAAAAAAQAUAAMAAQAAAAAAAQAUAAQAAQAAAAAAAQAUAAUAAQAAAAAAAQAUAAYAAQAAAAAAAQAVAAEAAQAAAAAAAQAVAAIAAQAAAAAAAQAVAAUAAQAAAAAAAQAVAAYAAQAAAAAAAQAWAAEAAQAAAAAAAQAWAAIAAQAAAAAAAQAWAAUAAQAAAAAAAQAWAAYAAQAAAAAAAQAQAAMAAQAAAAAABAAQAAQAAQAAAAAABAARAAMAAQAAAAAABAARAAQAAQAAAAAABAASAAMAAQAAAAAABAASAAQAAQAAAAAABAATAAMAAQAAAAAABAATAAQAAQAAAAAABAAPAAAAAQAAAAAABAAPAAEAAQAAAAAABAAPAAIAAQAAAAAABAAQAAAAAQAAAAAABAARAAAAAQAAAAAABAASAAAAAQAAAAAABAATAAAAAQAAAAAABAAUAAAAAQAAAAAABAAVAAAAAQAAAAAABAAWAAAAAQAAAAAABAAXAAEAAQAAAAAABAAXAAIAAQAAAAAABAAVAAMAAQAAAAAABAAVAAQAAQAAAAAABAAWAAMAAQAAAAAABAAWAAQAAQAAAAAABAAXAAUAAQAAAAAABAAXAAYAAQAAAAAABAAPAAUAAQAAAAAABAAPAAYAAQAAAAAABAAQAAcAAQAAAAAABAARAAcAAQAAAAAABAASAAcAAQAAAAAABAATAAcAAQAAAAAABAAUAAcAAQAAAAAABAAVAAcAAQAAAAAABAAWAAcAAQAAAAAABAAJAAAAAQAAAAAABAAJAAEAAQAAAAAABAAJAAIAAQAAAAAABAAJAAMAAQAAAAAABAAJAAQAAQAAAAAABAABAP//AQAAAAAABAACAP//AQAAAAAABAADAP//AQAAAAAABAAEAP//AQAAAAAABAAFAP//AQAAAAAABAAGAP//AQAAAAAABAAHAP//AQAAAAAABAAIAP//AQAAAAAABAAAAAAAAQAAAAAABAAAAAEAAQAAAAAABAAAAAIAAQAAAAAABAAAAAMAAQAAAAAABAAAAAQAAQAAAAAABAABAAUAAQAAAAAABAACAAUAAQAAAAAABAADAAUAAQAAAAAABAAEAAUAAQAAAAAABAAFAAUAAQAAAAAABAAGAAUAAQAAAAAABAAHAAUAAQAAAAAABAAIAAUAAQAAAAAABAA=")
 tile_set = SubResource("TileSet_80nbo")
 
 [node name="Foreground" type="TileMapLayer" parent="Tiles"]
 position = Vector2(-1, 0)
-tile_map_data = PackedByteArray("AAACAAUAAAAAAAAAAQAHAAUAAAAAAAAAAQAHAAMAAAAAAAAAAQAFAAQAAAAAAAAAAgA=")
+tile_map_data = PackedByteArray("AAACAAIAAAAAAAAAAQADAAIAAAAAAAAAAQAEAAIAAAAAAAAAAQAFAAIAAAAAAAAAAQAGAAIAAAAAAAAAAQAHAAIAAAAAAAAAAQABAAIAAAAAAAAAAQAIAAIAAAAAAAAAAQAUAAQAAAAAAAAAAgA=")
 tile_set = SubResource("TileSet_mfdv2")
 
-[node name="Rock" parent="Tiles" instance=ExtResource("4_fc0e3")]
-position = Vector2(160, 64)
+[node name="Level1" type="Node2D" parent="Tiles"]
 
-[node name="WaterBlock" parent="Tiles" instance=ExtResource("7_eow3j")]
-position = Vector2(32, 32)
+[node name="Rock" parent="Tiles/Level1" instance=ExtResource("4_fc0e3")]
+position = Vector2(640, 96)
 
 [node name="MainCamera" type="Camera2D" parent="."]
+position = Vector2(128, 128)
 script = ExtResource("9_vef74")
 
+[node name="Clocks" type="Node2D" parent="."]
+
+[node name="Clock" parent="Clocks" instance=ExtResource("11_mfdv2")]
+position = Vector2(160, 32)
+
+[node name="Clock2" parent="Clocks" instance=ExtResource("11_mfdv2")]
+position = Vector2(544, 64)
+
 [editable path="Bounds/Area"]
+[editable path="Bounds/Area2"]

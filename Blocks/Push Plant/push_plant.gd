@@ -45,7 +45,6 @@ func sprout():
 			segments.append(spawn_2)
 			move_obstacles(top_point)
 			
-
 func clear_segments():
 	if segments.size() > 0:
 		for segment in segments:
