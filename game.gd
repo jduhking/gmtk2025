@@ -14,5 +14,4 @@ func _ready() -> void:
 	for level : Level in $Levels.get_children():
 		levels.append(level)
 		
-	print("bounds: ", GameManager.bounds)
 	GameManager.go_to_level(GameManager.current_level)

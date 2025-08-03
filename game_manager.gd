@@ -15,14 +15,12 @@ var game : Game
 var player : Player
 var cam : MainCamera
 
-
-
 @export var game_objects : GameObjects
 
 @export var debug_mode : bool = false
 
 
-var current_state : GameState = GameState.GAME:
+var current_state : GameState = GameState.NONE:
 	set(value):
 		current_state = value
 		game_state_changed.emit(value)
@@ -170,7 +168,12 @@ func is_freeze() -> bool:
 	
 func is_rain() -> bool:
 	return current_season == SEASON.RAIN
-
+#
+#func _input(event: InputEvent) -> void:
+	#if event.is_action_pressed("debug"):
+		#change_season((current_season + 1) % SEASON.size()
+		#)
+		
 func go_to_level(level : int):
 	await UIManager.fade_to_black()
 	print("going to level: ", level)

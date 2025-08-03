@@ -8,6 +8,7 @@ var tween : Tween
 
 func _ready() -> void:
 	GameManager.total_time_updated.connect(_on_time_updated)
+	transition.color.a = 1
 	
 	
 func _on_time_updated(time : float): 

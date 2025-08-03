@@ -26,4 +26,3 @@ metadata/_custom_type_script = "uid://don85efduaov1"
 script = ExtResource("1_70yv6")
 current_level = 1
 game_objects = SubResource("Resource_o2178")
-time_scale = 12.0
