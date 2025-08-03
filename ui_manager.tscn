@@ -1,9 +1,79 @@
-[gd_scene load_steps=5 format=3 uid="uid://gc23qk8mqk0"]
+[gd_scene load_steps=15 format=3 uid="uid://gc23qk8mqk0"]
 
 [ext_resource type="Script" uid="uid://b88tx1q04ayv8" path="res://ui_manager.gd" id="1_1r2qi"]
 [ext_resource type="PackedScene" uid="uid://bdn1c06vgwqvf" path="res://SeasonClock/season_clock.tscn" id="2_cvgj4"]
 [ext_resource type="Texture2D" uid="uid://b1380o0ofxs0d" path="res://health_outline.png" id="3_sbslq"]
 [ext_resource type="Texture2D" uid="uid://c1gd77b0rpcao" path="res://health_inner.png" id="4_wuff8"]
+[ext_resource type="FontFile" uid="uid://mpb0wyt0uu60" path="res://Fonts/Harmonic.ttf" id="5_wuff8"]
+[ext_resource type="Script" uid="uid://cdy4lby0o4ejr" path="res://bag.gd" id="6_2xo1s"]
+[ext_resource type="Texture2D" uid="uid://r33qa4ap7in7" path="res://bag.png" id="6_clnnl"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_clnnl"]
+font = ExtResource("5_wuff8")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lky65"]
+atlas = ExtResource("6_clnnl")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clnnl"]
+atlas = ExtResource("6_clnnl")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5nok"]
+atlas = ExtResource("6_clnnl")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2xo1s"]
+atlas = ExtResource("6_clnnl")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12hd6"]
+atlas = ExtResource("6_clnnl")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h5nok"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lky65")
+}],
+"loop": true,
+"name": &"bomb",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_clnnl")
+}],
+"loop": true,
+"name": &"down ",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h5nok")
+}],
+"loop": true,
+"name": &"left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2xo1s")
+}],
+"loop": true,
+"name": &"right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12hd6")
+}],
+"loop": true,
+"name": &"up",
+"speed": 5.0
+}]
 
 [node name="UIManager" type="Node"]
 script = ExtResource("1_1r2qi")
@@ -29,13 +99,23 @@ texture_over = ExtResource("3_sbslq")
 texture_progress = ExtResource("4_wuff8")
 
 [node name="Health" type="Label" parent="CanvasLayer"]
-offset_left = 6.0
-offset_top = 2.0
-offset_right = 66.0
-offset_bottom = 25.0
+offset_left = 18.0
+offset_top = 6.0
+offset_right = 78.0
+offset_bottom = 29.0
 text = "Health: "
+label_settings = SubResource("LabelSettings_clnnl")
 
 [node name="Transition" type="ColorRect" parent="CanvasLayer"]
 offset_right = 320.0
 offset_bottom = 180.0
 color = Color(0, 0, 0, 0)
+
+[node name="Bag" type="Node2D" parent="CanvasLayer"]
+position = Vector2(43, 129)
+script = ExtResource("6_2xo1s")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Bag"]
+sprite_frames = SubResource("SpriteFrames_h5nok")
+animation = &"up"
+autoplay = "up"

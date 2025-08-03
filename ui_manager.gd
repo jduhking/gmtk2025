@@ -7,6 +7,7 @@ extends Node
 var tween : Tween
 
 @onready var health_bar : TextureProgressBar = $CanvasLayer/HealthBar
+@onready var bag : Bag = $CanvasLayer/Bag
 
 func _ready() -> void:
 	GameManager.total_time_updated.connect(_on_time_updated)

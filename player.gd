@@ -14,12 +14,14 @@ var dead : bool = false
 
 @onready var animator : AnimationPlayer = $AnimationPlayer
 signal died
+signal seed_changed(new_seed : SEED)
 
 func _ready() -> void:
 	GameManager.player = self
 	died.connect(_on_death)
 	set_physics_process(false)
 	GameManager.game_state_changed.connect(_on_game_state_changed)
+	seed_changed.connect(UIManager.bag._on_seed_changed)
 	
 func _on_game_state_changed(new_state : GameManager.GameState):
 	if !dead:
@@ -105,7 +107,8 @@ func is_standing_on_soil(pos : Vector2):
 
 func toggle_seed():
 	current_seed = (current_seed + 1) % SEED.size()
-	print("current seed: ", SEED.keys()[current_seed])
+	seed_changed.emit(current_seed)
+
 	
 func _on_death(tile : Vector2):
 	global_position = tile + Vector2.ONE * GameManager.TILE_SIZE * 0.5
