@@ -10,6 +10,7 @@ var push_time : float = 0.2
 var push_elapsed_time : float = 0
 
 var facing_direction : int = 1
+var dead : bool = false 
 
 @onready var animator : AnimationPlayer = $AnimationPlayer
 signal died
@@ -17,13 +18,16 @@ signal died
 func _ready() -> void:
 	GameManager.player = self
 	died.connect(_on_death)
+	set_physics_process(false)
 	GameManager.game_state_changed.connect(_on_game_state_changed)
 	
 func _on_game_state_changed(new_state : GameManager.GameState):
-	if new_state == GameManager.GameState.GAME:
-		set_physics_process(true)
-	else:
-		set_physics_process(false)
+	if !dead:
+		if new_state == GameManager.GameState.GAME:
+			set_physics_process(true)
+		else:
+			animator.play("idle")
+			set_physics_process(false)
 	#print("current tile: ", snapped(global_position, GameManager.TILE_SIZE * Vector2.ONE))
 
 func _physics_process(delta: float) -> void:
@@ -107,6 +111,15 @@ func _on_death(tile : Vector2):
 	global_position = tile + Vector2.ONE * GameManager.TILE_SIZE * 0.5
 	set_physics_process(false)
 	animator.play("fall")
+	dead = true
+	
+func die_of_old_age():
+	dead = true
+	animator.play("death")
+	set_physics_process(false)
+	await animator.animation_finished
+	GameManager.change_state(GameManager.GameState.GAMEOVER)
+	
 
 func end_of_fall():
 	visible = false

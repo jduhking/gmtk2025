@@ -34,7 +34,7 @@ static func kill_tween(tween : Tween):
 	if tween:
 		tween.kill()
 		
-static func property_tween(calling_object : Node2D, tween : Tween, object : Node2D, property : NodePath, final_value : Variant, duration: float,  callback : Callable = func ():, trans : Tween.TransitionType = Tween.TransitionType.TRANS_LINEAR, ease : Tween.EaseType = Tween.EaseType.EASE_IN_OUT) -> Tween:
+static func property_tween(calling_object : Node, tween : Tween, object : Node, property : NodePath, final_value : Variant, duration: float,  callback : Callable = func ():, trans : Tween.TransitionType = Tween.TransitionType.TRANS_LINEAR, ease : Tween.EaseType = Tween.EaseType.EASE_IN_OUT) -> Tween:
 	kill_tween(tween)
 	tween = calling_object.get_tree().create_tween().set_trans(trans).set_ease(ease)
 	tween.tween_property(object, property, final_value, duration)

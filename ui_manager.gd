@@ -1,6 +1,10 @@
 extends Node
 
 @onready var time_label : Label = $Time
+@onready var transition : ColorRect = $CanvasLayer/Transition
+
+@export var fade_time : float = 0.8
+var tween : Tween
 
 func _ready() -> void:
 	GameManager.total_time_updated.connect(_on_time_updated)
@@ -23,4 +27,11 @@ func _on_time_updated(time : float):
 		time_passed = "%d" % [secs]
 
 	time_label.text = "Time: %s " % time_passed
+	
+func fade_to_black():
+	await Utils.property_tween(self, tween, transition, "color:a", 1, fade_time).finished
+
+func fade_from_black():
+	await Utils.property_tween(self, tween, transition, "color:a", 0, fade_time).finished
+	
 	

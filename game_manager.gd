@@ -15,14 +15,19 @@ var game : Game
 var player : Player
 var cam : MainCamera
 
+
+
 @export var game_objects : GameObjects
 
 @export var debug_mode : bool = false
+
 
 var current_state : GameState = GameState.GAME:
 	set(value):
 		current_state = value
 		game_state_changed.emit(value)
+
+
 
 @export_category("Time and Seasons")
  
@@ -65,6 +70,7 @@ func change_state(new_state : GameState):
 		GameState.GAMEOVER:
 			print("Game Over!")
 			await Utils.create_adhoc_timer(self, game_over_time).timeout
+			await UIManager.fade_to_black()
 			restart_level()
 		GameState.WIN:
 			print("Level %d complete " % (current_level + 1))
@@ -107,8 +113,8 @@ func pass_time(delta : float):
 		season_elapsed_time = 0
 		change_season((current_season + 1) % SEASON.size())
 	num_of_years_passed = floori(total_elapsed_time / total_time_in_year)
-	if num_of_years_passed >= MAX_YEARS:
-		change_state(GameState.GAMEOVER)
+	if num_of_years_passed >= MAX_YEARS and !GameManager.player.dead:
+		GameManager.player.die_of_old_age()
 		
 func _on_season_update(elapsed_time : float):
 	pass
@@ -166,6 +172,7 @@ func is_rain() -> bool:
 	return current_season == SEASON.RAIN
 
 func go_to_level(level : int):
+	await UIManager.fade_to_black()
 	print("going to level: ", level)
 	var area : Area = GameManager.bounds[level]
 	print("area selected: ", area)
@@ -173,7 +180,10 @@ func go_to_level(level : int):
 	GameManager.player.global_position = area.spawn_point
 	GameManager.cam.global_position = area.spawn_point
 	total_elapsed_time = 0
+	cam.position_smoothing_enabled = false
+	await UIManager.fade_from_black()
 	change_season(SEASON.GROW)
+	cam.position_smoothing_enabled = true
 	await pan_to_clock()
 	change_state(GameState.GAME)	
 	
@@ -194,3 +204,6 @@ func pan_to_clock():
 	var clock : Clock = game.levels[current_level].clock
 	await GameManager.cam.pan_to(clock)
 	await GameManager.cam.pan_to(GameManager.player)
+	
+
+	

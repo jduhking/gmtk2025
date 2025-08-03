@@ -21,6 +21,7 @@ var tween : Tween
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	GameManager.cam = self
+	
 	set_follow(GameManager.player)
 	screen_width = get_viewport_rect().size.x
 	screen_height = get_viewport_rect().size.y
@@ -55,5 +56,9 @@ func update_bounds_node(max_y : NodePath, min_y : NodePath, max_x : NodePath, mi
 	
 func pan_to(node : Node2D):
 	set_physics_process(false)
-	await Utils.property_tween(self, tween, self, "global_position", node.global_position, global_position.distance_to(node.global_position) / pan_speed).finished
+	var rest_position = Vector2(
+		clampf(node.global_position.x + offset_x, real_min_x, real_max_x),
+		clampf(node.global_position.y + offset_y, real_min_y, real_max_y)
+		)
+	await Utils.property_tween(self, tween, self, "global_position", rest_position, global_position.distance_to(node.global_position) / pan_speed).finished
 	set_physics_process(true)

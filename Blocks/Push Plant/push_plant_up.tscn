@@ -1,13 +1,85 @@
-[gd_scene load_steps=4 format=3 uid="uid://ba68e5done27t"]
+[gd_scene load_steps=10 format=3 uid="uid://ba68e5done27t"]
 
 [ext_resource type="Script" uid="uid://8dtl47mpeink" path="res://Blocks/Push Plant/push_plant.gd" id="1_8m2qi"]
+[ext_resource type="Texture2D" uid="uid://dpjgrxj67ydr1" path="res://Jam-tilemap.png" id="2_k8tcx"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_jd7ha"]
-size = Vector2(32, 32)
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1e63"]
+resource_local_to_scene = true
+atlas = ExtResource("2_k8tcx")
+region = Rect2(224, 288, 32, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jd7ha"]
 resource_local_to_scene = true
 size = Vector2(31, 31)
+
+[sub_resource type="Animation" id="Animation_k8tcx"]
+resource_name = "base"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(224, 288, 32, 32)]
+}
+
+[sub_resource type="Animation" id="Animation_e1e63"]
+resource_name = "stem"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(224, 256, 32, 32)]
+}
+
+[sub_resource type="Animation" id="Animation_a33xu"]
+resource_name = "top"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(224, 224, 32, 32)]
+}
+
+[sub_resource type="Animation" id="Animation_gksdg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(224, 288, 32, 32)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gksdg"]
+_data = {
+&"RESET": SubResource("Animation_gksdg"),
+&"base": SubResource("Animation_k8tcx"),
+&"stem": SubResource("Animation_e1e63"),
+&"top": SubResource("Animation_a33xu")
+}
 
 [node name="PushPlantUp" type="CharacterBody2D"]
 z_index = 2
@@ -15,9 +87,14 @@ collision_mask = 0
 script = ExtResource("1_8m2qi")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = SubResource("PlaceholderTexture2D_jd7ha")
+texture = SubResource("AtlasTexture_e1e63")
 offset = Vector2(16, 16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(16, 16)
 shape = SubResource("RectangleShape2D_jd7ha")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_gksdg")
+}

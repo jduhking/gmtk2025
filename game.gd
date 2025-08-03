@@ -7,6 +7,7 @@ extends Node2D
 func _ready() -> void:
 	GameManager.game = self
 	GameManager.bounds.clear()
+	
 	for child : Area in bounds.get_children():
 		GameManager.bounds.push_back(child)
 		
