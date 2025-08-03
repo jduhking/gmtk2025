@@ -1,9 +1,65 @@
-[gd_scene load_steps=3 format=3 uid="uid://brvqalor3ktev"]
+[gd_scene load_steps=8 format=3 uid="uid://brvqalor3ktev"]
 
 [ext_resource type="Script" uid="uid://cct2ovmvcmhok" path="res://Blocks/Gate Block/gate_block.gd" id="1_qdx1o"]
+[ext_resource type="Texture2D" uid="uid://onioby4ar0lf" path="res://gate-Sheet.png" id="2_vvhyn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vg4jw"]
 size = Vector2(32, 32)
+
+[sub_resource type="Animation" id="Animation_vvhyn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_b3p5o"]
+resource_name = "default"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_t03qf"]
+resource_name = "fall"
+length = 0.3
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t03qf"]
+_data = {
+&"RESET": SubResource("Animation_vvhyn"),
+&"default": SubResource("Animation_b3p5o"),
+&"fall": SubResource("Animation_t03qf")
+}
 
 [node name="GateBlock" type="CharacterBody2D"]
 collision_layer = 2
@@ -14,8 +70,12 @@ script = ExtResource("1_qdx1o")
 position = Vector2(16, 16)
 shape = SubResource("RectangleShape2D_vg4jw")
 
-[node name="ColorRect" type="ColorRect" parent="."]
-offset_top = 6.0
-offset_right = 32.0
-offset_bottom = 26.0
-color = Color(1, 0.658824, 0, 1)
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_vvhyn")
+offset = Vector2(16, 16)
+hframes = 28
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_t03qf")
+}
