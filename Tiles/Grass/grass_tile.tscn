@@ -20,10 +20,10 @@ tracks/0/path = NodePath("Sprite2D:texture:region")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.001),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Rect2(96, 352, 32, 32)]
+"values": [Rect2(96, 352, 32, 32), Rect2(96, 320, 32, 32)]
 }
 
 [sub_resource type="Animation" id="Animation_8tog6"]

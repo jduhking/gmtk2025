@@ -1,5 +1,5 @@
 class_name Tile
-extends Node
+extends Node2D
 
 @onready var animator : AnimationPlayer = $AnimationPlayer
 @onready var sprite : Sprite2D = $Sprite2D

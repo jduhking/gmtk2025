@@ -14,8 +14,10 @@ var screen_height : float
 var follow : Node2D
 
 var offset_x : float
-var offset_y : float 
+var offset_y : float
 
+var tween : Tween 
+@export var pan_speed : float = 120
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	GameManager.cam = self
@@ -50,3 +52,8 @@ func update_bounds_node(max_y : NodePath, min_y : NodePath, max_x : NodePath, mi
 	real_min_y = get_node(min_y).global_position.y + 0.5 * (screen_height * 1.0/zoom.y)
 	real_max_x = get_node(max_x).global_position.x - 0.5 * (screen_width * 1.0/zoom.x)
 	real_min_x = get_node(min_x).global_position.x + 0.5 * (screen_width * 1.0/zoom.x)
+	
+func pan_to(node : Node2D):
+	set_physics_process(false)
+	await Utils.property_tween(self, tween, self, "global_position", node.global_position, global_position.distance_to(node.global_position) / pan_speed).finished
+	set_physics_process(true)

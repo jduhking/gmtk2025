@@ -2,7 +2,7 @@ class_name Block
 extends CharacterBody2D
 
 @onready var current_tile : Vector2 = GameManager.get_grid_position(global_position)
-
+@onready var animator : AnimationPlayer = $AnimationPlayer
 func _ready() -> void:
 	global_position = current_tile
 	

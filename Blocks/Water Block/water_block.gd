@@ -1,8 +1,6 @@
 class_name WaterBlock
 extends Block
 
-@onready var animator : AnimationPlayer = $AnimationPlayer
-
 @export var max_steps : int = 10
 var directions : Array = [GameManager.DIRECTION.UP, GameManager.DIRECTION.DOWN, GameManager.DIRECTION.LEFT, GameManager.DIRECTION.RIGHT]
 var current_dirs : Array

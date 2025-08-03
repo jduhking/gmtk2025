@@ -1,0 +1,122 @@
+[gd_scene load_steps=13 format=3 uid="uid://b771daas6ubfr"]
+
+[ext_resource type="Script" uid="uid://dovji7sheisgl" path="res://Tiles/tile.gd" id="1_3bbym"]
+[ext_resource type="Texture2D" uid="uid://dpjgrxj67ydr1" path="res://Jam-tilemap.png" id="2_qxntw"]
+[ext_resource type="Script" uid="uid://b5fbtnpkv0l7j" path="res://explodable_component.gd" id="3_f12mg"]
+[ext_resource type="PackedScene" uid="uid://bham3scpxr35t" path="res://Tiles/Soil/soil_tile.tscn" id="4_ba6kh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3bbym"]
+resource_local_to_scene = true
+atlas = ExtResource("2_qxntw")
+region = Rect2(64, 320, 32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f12mg"]
+resource_local_to_scene = true
+size = Vector2(31, 31)
+
+[sub_resource type="Animation" id="Animation_3bbym"]
+resource_name = "rain"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(64, 384, 32, 32)]
+}
+
+[sub_resource type="Animation" id="Animation_f12mg"]
+resource_name = "hot"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(160, 320, 32, 32)]
+}
+
+[sub_resource type="Animation" id="Animation_ba6kh"]
+resource_name = "freeze"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(160, 384, 32, 32)]
+}
+
+[sub_resource type="Animation" id="Animation_8jscf"]
+resource_name = "grow"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(64, 320, 32, 32)]
+}
+
+[sub_resource type="Animation" id="Animation_fflfw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(64, 320, 32, 32)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fflfw"]
+_data = {
+&"RESET": SubResource("Animation_fflfw"),
+&"freeze": SubResource("Animation_ba6kh"),
+&"grow": SubResource("Animation_8jscf"),
+&"hot": SubResource("Animation_f12mg"),
+&"rain": SubResource("Animation_3bbym")
+}
+
+[node name="Grass_3" type="Node2D"]
+script = ExtResource("1_3bbym")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("AtlasTexture_3bbym")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_f12mg")
+
+[node name="ExplodableComponent" type="Node" parent="."]
+script = ExtResource("3_f12mg")
+after_explosion_tile = ExtResource("4_ba6kh")
+spawn_new_block = true
+metadata/_custom_type_script = "uid://b5fbtnpkv0l7j"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_fflfw")
+}

@@ -31,8 +31,8 @@ func _process(delta: float) -> void:
 		for collision : CharacterBody2D in collisions:
 			collision.collision_layer = 0
 			if collision is Player:
-				collision.died.emit()
+				collision.died.emit(GameManager.get_grid_position(global_position))
 			elif collision is Rock:
-				collision.queue_free()
+				collision.rock_fall()
 				
 				

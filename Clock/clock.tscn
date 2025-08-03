@@ -1,10 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://dp3btvga2l6d3"]
 
 [ext_resource type="Script" uid="uid://b80lck2b02g5i" path="res://Clock/clock.gd" id="1_3sgw5"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_lux5o"]
-resource_local_to_scene = true
-size = Vector2(16, 16)
+[ext_resource type="Texture2D" uid="uid://m86cw25qufd1" path="res://Clock/clock.png" id="2_hltds"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lux5o"]
 resource_local_to_scene = true
@@ -14,7 +11,7 @@ size = Vector2(16, 16)
 script = ExtResource("1_3sgw5")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = SubResource("PlaceholderTexture2D_lux5o")
+texture = ExtResource("2_hltds")
 
 [node name="Area2D" type="Area2D" parent="."]
 collision_layer = 0

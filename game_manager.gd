@@ -7,7 +7,7 @@ enum GameState { NONE, GAME, GAMEOVER, WIN }
 
 
 @export var current_level : int = 0
-const MAX_LEVELS : int = 15
+const MAX_LEVELS : int = 7
 
 var bounds : Array[Area]
 
@@ -43,6 +43,7 @@ var num_of_years_passed : int = 0
 
 @export_category("")
 
+@export var game_over_time : float = 1
 
 const TILE_SIZE : int = 32
 const DIRECTION = { UP = Vector2(0,-1), DOWN = Vector2(0, 1), LEFT = Vector2(-1, 0), RIGHT = Vector2(1, 0), UPRIGHT = Vector2(1,-1), UPLEFT = Vector2(-1,-1), BOTTOMRIGHT = Vector2(1, 1), BOTTOMLEFT = Vector2(-1,1) }
@@ -63,6 +64,7 @@ func change_state(new_state : GameState):
 			pass
 		GameState.GAMEOVER:
 			print("Game Over!")
+			await Utils.create_adhoc_timer(self, game_over_time).timeout
 			restart_level()
 		GameState.WIN:
 			print("Level %d complete " % (current_level + 1))
@@ -169,8 +171,10 @@ func go_to_level(level : int):
 	print("area selected: ", area)
 	GameManager.cam.update_bounds(area.max_y, area.min_y, area.max_x, area.min_x)
 	GameManager.player.global_position = area.spawn_point
+	GameManager.cam.global_position = area.spawn_point
 	total_elapsed_time = 0
 	change_season(SEASON.GROW)
+	await pan_to_clock()
 	change_state(GameState.GAME)	
 	
 func _really_restart_level():
@@ -185,3 +189,8 @@ func _really_restart_level():
 	
 func restart_level():
 	call_deferred("_really_restart_level")
+	
+func pan_to_clock():
+	var clock : Clock = game.levels[current_level].clock
+	await GameManager.cam.pan_to(clock)
+	await GameManager.cam.pan_to(GameManager.player)

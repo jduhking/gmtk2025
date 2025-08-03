@@ -9,30 +9,47 @@ var current_seed : SEED = SEED.UP
 var push_time : float = 0.2
 var push_elapsed_time : float = 0
 
+var facing_direction : int = 1
+
+@onready var animator : AnimationPlayer = $AnimationPlayer
 signal died
 
 func _ready() -> void:
 	GameManager.player = self
 	died.connect(_on_death)
+	GameManager.game_state_changed.connect(_on_game_state_changed)
+	
+func _on_game_state_changed(new_state : GameManager.GameState):
+	if new_state == GameManager.GameState.GAME:
+		set_physics_process(true)
+	else:
+		set_physics_process(false)
 	#print("current tile: ", snapped(global_position, GameManager.TILE_SIZE * Vector2.ONE))
 
 func _physics_process(delta: float) -> void:
 
 	var direction = Vector2(Input.get_axis("left", "right"), Input.get_axis("up", "down"))
 	
+	if abs(direction.x) and facing_direction != direction.x:
+		facing_direction = direction.x
+		$Sprite2D.flip_h = facing_direction != 1
+	
 	if Input.is_action_pressed("speed-up"):
+		animator.play("time")
 		GameManager.speed_up()
 	else:
 		GameManager.reset_time_speed()
 	
-	if direction:
-		velocity = direction.normalized() * move_speed
-	else:
-		velocity = Vector2.ZERO
-			
-	move_and_slide()
-	
-	push_rock(delta)
+		if direction:
+			velocity = direction.normalized() * move_speed
+			animator.play("move")
+		else:
+			animator.play("idle")
+			velocity = Vector2.ZERO
+				
+		move_and_slide()
+		
+		push_rock(delta)
 	
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("plant"):
@@ -71,6 +88,10 @@ func plant_seed(pos : Vector2):
 			GameManager.spawn(GameManager.game_objects.push_plant_left, pos)
 		else:
 			GameManager.spawn(GameManager.game_objects.bomb_plant_block, pos)
+			
+		animator.play("plant")
+		pause()
+	
 
 	else:
 		print("cannot plant here")
@@ -82,8 +103,20 @@ func toggle_seed():
 	current_seed = (current_seed + 1) % SEED.size()
 	print("current seed: ", SEED.keys()[current_seed])
 	
-func _on_death():
-	visible = false
+func _on_death(tile : Vector2):
+	global_position = tile + Vector2.ONE * GameManager.TILE_SIZE * 0.5
 	set_physics_process(false)
+	animator.play("fall")
+
+func end_of_fall():
+	visible = false
 	GameManager.change_state(GameManager.GameState.GAMEOVER)
+	
+func pause():
+	animator.animation_finished.connect(unpause)
+	set_physics_process(false)
+	
+func unpause(qnim_name : String):
+	animator.animation_finished.disconnect(unpause)
+	set_physics_process(true)
 	

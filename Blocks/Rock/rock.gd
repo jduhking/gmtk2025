@@ -100,3 +100,9 @@ func move(direction : Vector2, num_tiles : int = 1) -> bool:
 	
 	#print("Could not move as tile %s is occupied" % target_tile)
 	return false
+
+func rock_fall():
+	animator.play("fall")
+	
+func on_rock_fallen():
+	queue_free()
