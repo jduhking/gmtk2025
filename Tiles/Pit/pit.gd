@@ -25,8 +25,14 @@ func change_state(new_state : PitState):
 		PitState.FREEZE:
 			animator.play("freeze")
 			
-func _on_body_entered(body):
-	if body is Player and current_state == PitState.EMPTY:
-		body.died.emit()
-		
-			
+func _process(delta: float) -> void:
+	if current_state == PitState.EMPTY:
+		var collisions = $Area2D.get_overlapping_bodies()
+		for collision : CharacterBody2D in collisions:
+			collision.collision_layer = 0
+			if collision is Player:
+				collision.died.emit()
+			elif collision is Rock:
+				collision.queue_free()
+				
+				

@@ -3,9 +3,6 @@ extends CharacterBody2D
 
 @export var move_speed : float = 50
 
-@export var block : Block
-@export var seeds : int = 99999
-
 enum SEED { UP, RIGHT, DOWN, LEFT, BOMB }
 var current_seed : SEED = SEED.UP
 
@@ -38,12 +35,12 @@ func _physics_process(delta: float) -> void:
 	push_rock(delta)
 	
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("debug"):
-		block.move(GameManager.DIRECTION.UP)
-	elif event.is_action_pressed("plant"):
+	if event.is_action_pressed("plant"):
 		plant_seed(global_position)
 	elif event.is_action_pressed("toggle-seed"):
 		toggle_seed()
+	elif event.is_action_pressed("restart"):
+		GameManager.restart_level()
 		
 func push_rock(delta : float):
 	var last_slide_collision = get_last_slide_collision()

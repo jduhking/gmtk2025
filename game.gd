@@ -10,4 +10,4 @@ func _ready() -> void:
 		GameManager.bounds.push_back(child)
 		
 	print("bounds: ", GameManager.bounds)
-	GameManager.change_state(GameManager.GameState.GAME)
+	GameManager.go_to_level(GameManager.current_level)

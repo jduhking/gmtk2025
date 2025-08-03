@@ -26,7 +26,9 @@ func change_state(new_state : RockState):
 			velocity = Vector2.ZERO
 			global_position = GameManager.get_grid_position(global_position)
 		RockState.MOVING:
+			slide_elapsed_time = 0
 			total_slide_time = target_tile.distance_to(current_tile) / move_speed
+			#print("calculating total slide time: ", total_slide_time, " given target tile: ", target_tile, " and move speed ", move_speed, " and current tile: ", current_tile)
 			velocity = move_dir * move_speed
 			
 	
@@ -54,6 +56,7 @@ func push(dir : Vector2):
 		if !current_tile_is_ice(target_tile):
 			break
 		count += 1
+	#print("target tile: ", target_tile)
 	move_dir = dir
 	change_state(RockState.MOVING)
 
@@ -67,7 +70,6 @@ func current_tile_is_ice(current_tile : Vector2) -> bool:
 	if result:
 		result.sort_custom(Utils.sort_by_z_index)
 		var tile = result[0].collider as WaterBlock
-		#print("tile: ", tile, " at current tile: ", current_tile)
 		if tile:
 			if tile.current_state == WaterBlock.WaterState.FREEZE:
 				return true

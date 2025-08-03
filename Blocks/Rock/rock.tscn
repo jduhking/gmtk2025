@@ -17,6 +17,7 @@ z_index = 4
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_dd376")
+move_speed = 150.0
 detection_mask = 4
 
 [node name="Sprite2D" type="Sprite2D" parent="."]

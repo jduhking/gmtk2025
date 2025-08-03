@@ -60,13 +60,14 @@ func change_state(new_state : GameState):
 	current_state = new_state
 	match new_state:
 		GameState.GAME:
-			GameManager.go_to_level(GameManager.current_level)
+			pass
 		GameState.GAMEOVER:
 			print("Game Over!")
 			restart_level()
 		GameState.WIN:
 			print("Level %d complete " % (current_level + 1))
-			go_to_level(min(current_level + 1, MAX_LEVELS))
+			current_level = min(current_level + 1, MAX_LEVELS)
+			go_to_level(current_level)
 			
 func change_season(new_season : SEASON):
 	current_season = new_season
@@ -170,9 +171,10 @@ func go_to_level(level : int):
 	GameManager.player.global_position = area.spawn_point
 	total_elapsed_time = 0
 	change_season(SEASON.GROW)
+	change_state(GameState.GAME)	
 	
 func _really_restart_level():
-	
+
 	var scene_tree = get_tree().current_scene
 	if scene_tree != null:
 		scene_tree.free()
@@ -180,9 +182,6 @@ func _really_restart_level():
 	var game_scene = load("res://game.tscn").instantiate()
 	get_tree().root.add_child(game_scene)
 	get_tree().current_scene = game_scene
-	
-
-
 	
 func restart_level():
 	call_deferred("_really_restart_level")
