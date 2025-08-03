@@ -6,9 +6,12 @@ extends Node
 @export var fade_time : float = 0.8
 var tween : Tween
 
+@onready var health_bar : TextureProgressBar = $CanvasLayer/HealthBar
+
 func _ready() -> void:
 	GameManager.total_time_updated.connect(_on_time_updated)
 	transition.color.a = 1
+	health_bar.max_value = GameManager.MAX_YEARS
 	
 	
 func _on_time_updated(time : float): 
@@ -34,5 +37,10 @@ func fade_to_black():
 
 func fade_from_black():
 	await Utils.property_tween(self, tween, transition, "color:a", 0, fade_time).finished
-	
+
+		
+func set_health_bar(value : float):
+	#print('value: ', value)
+	health_bar.value = value
+
 	

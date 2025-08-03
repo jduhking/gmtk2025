@@ -1,6 +1,7 @@
 extends Node
 
-const MAX_YEARS : int = 10
+const MAX_YEARS : int = 5
+
 const NUM_SEASONS : int = 4
 enum SEASON { GROW, HOT, RAIN, FREEZE }
 enum GameState { NONE, GAME, GAMEOVER, WIN }
@@ -64,13 +65,14 @@ func change_state(new_state : GameState):
 	current_state = new_state
 	match new_state:
 		GameState.GAME:
-			pass
+			UIManager.set_health_bar(MAX_YEARS)
 		GameState.GAMEOVER:
 			print("Game Over!")
 			await Utils.create_adhoc_timer(self, game_over_time).timeout
 			await UIManager.fade_to_black()
 			restart_level()
 		GameState.WIN:
+			UIManager.set_health_bar(MAX_YEARS)
 			print("Level %d complete " % (current_level + 1))
 			current_level = min(current_level + 1, MAX_LEVELS)
 			go_to_level(current_level)
@@ -107,6 +109,7 @@ func _physics_process(delta: float) -> void:
 func pass_time(delta : float):
 	season_elapsed_time += time_increase(delta)
 	total_elapsed_time += time_increase(delta)
+	UIManager.set_health_bar(lerpf(0, MAX_YEARS, 1.0 - (total_elapsed_time / (total_time_in_year * MAX_YEARS))))
 	if season_elapsed_time >= time_in_a_season:
 		season_elapsed_time = 0
 		change_season((current_season + 1) % SEASON.size())
